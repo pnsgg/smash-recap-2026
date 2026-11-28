@@ -11,7 +11,18 @@ Live at [recap2026.pns.gg](https://recap2026.pns.gg).
   <img src="docs/images/organizer-card.png" alt="A tournament organizer's recap image: tournaments, events and games run, biggest tournaments, tournaments by month, series" width="440">
 </p>
 
-Games covered: Super Smash Bros. Ultimate, Melee, Brawl, Rivals of Aether and Rivals of Aether II.
+Games covered:
+- Super Smash Bros
+  - Ultimate
+  - Melee
+  - Brawl
+- Rivals of Aether
+  - Rivals of Aether
+  - Rivals of Aether II
+- TEKKEN
+  - TEKKEN 8
+- Street Fighter
+  - Street Fighter 6
 
 ## How it works
 
