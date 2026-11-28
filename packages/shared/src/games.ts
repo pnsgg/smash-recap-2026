@@ -1,5 +1,5 @@
 /**
- * The games a player recap can be made for: Melee, Brawl and Ultimate, both Rivals of Aether, and Tekken 8.
+ * The games a player recap can be made for: Melee, Brawl and Ultimate, both Rivals of Aether, Tekken 8 and Street Fighter 6.
  * `id` is the start.gg videogame ID the recap API takes as `videogameId`; `short` is the name
  * players use. Organiser recaps are not per game: they count every game a TO ran.
  */
@@ -10,6 +10,7 @@ export const GAMES = [
   { id: '24', name: 'Rivals of Aether', short: 'Rivals of Aether', series: 'Rivals of Aether' },
   { id: '53945', name: 'Rivals of Aether II', short: 'Rivals of Aether II', series: 'Rivals of Aether' },
   { id: '49783', name: 'TEKKEN 8', short: 'Tekken 8', series: 'Tekken' },
+  { id: '43868', name: 'Street Fighter 6', short: 'Street Fighter 6', series: 'Street Fighter' },
 ] as const
 
 export type Game = (typeof GAMES)[number]

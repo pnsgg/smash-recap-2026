@@ -1162,4 +1162,8 @@ describe('PlayerRecapMapper - stages', () => {
   test('ignores stages for TEKKEN 8', () => {
     expect(firstGame({ id: '49783', name: 'TEKKEN 8' }).stage).toBeNull()
   })
+
+  test('ignores stages for Street Fighter 6', () => {
+    expect(firstGame({ id: '43868', name: 'Street Fighter 6' }).stage).toBeNull()
+  })
 })

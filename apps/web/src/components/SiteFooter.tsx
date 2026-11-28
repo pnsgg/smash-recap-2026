@@ -37,7 +37,7 @@ export function SiteFooter() {
               <a className="link" href="https://www.start.gg" target="_blank" rel="noreferrer">
                 start.gg
               </a>
-              . Player recaps cover Super Smash Bros. Melee, Brawl and Ultimate, both Rivals of Aether and Tekken 8; organiser
+              . Player recaps cover Super Smash Bros. Melee, Brawl and Ultimate, both Rivals of Aether, Tekken 8 and Street Fighter 6; organiser
               recaps count every game you ran.
             </p>
           </div>
