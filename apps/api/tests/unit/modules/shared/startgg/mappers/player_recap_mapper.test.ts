@@ -1065,3 +1065,105 @@ describe('PlayerRecapMapper - set seeds', () => {
     expect(opponent?.seed.finalPlacement).toBe(25)
   })
 })
+
+describe('PlayerRecapMapper - stages', () => {
+  const playerId = asPlayerId('player-123')
+  const playerHeader = { gamerTag: 'Rouxchov', prefix: null }
+
+  const eventFor = (videogame: { id: string; name: string }): EventResult => ({
+    id: 'event-1',
+    name: 'Singles',
+    type: 1,
+    slug: null,
+    numEntrants: null,
+    state: null,
+    isOnline: false,
+    videogame,
+    phases: [{ phaseOrder: 1, phaseGroups: { nodes: [{ id: null, bracketType: 'DOUBLE_ELIMINATION' }] } }],
+    tournament: {
+      id: 'tournament-1',
+      name: 'PNS BloomBagarre',
+      lat: null,
+      lng: null,
+      city: null,
+      addrState: null,
+      countryCode: null,
+      startAt: 1783188000,
+      timezone: 'Europe/Paris',
+      images: [],
+    },
+    userEntrant: {
+      id: 'entrant-1',
+      name: 'Rouxchov',
+      isDisqualified: false,
+      initialSeedNum: 10,
+      players: [{ id: 'player-123' }],
+      standing: { placement: 9 },
+      paginatedSets: {
+        pageInfo: { totalPages: 1 },
+        nodes: [
+          {
+            id: 'set-1',
+            winnerId: 2,
+            round: 2,
+            fullRoundText: 'Winners Round 2',
+            bestOf: 3,
+            completedAt: 1785278000,
+            phaseGroup: { bracketType: 'DOUBLE_ELIMINATION' },
+            slots: [
+              {
+                entrant: {
+                  id: '2',
+                  name: 'Dapoce',
+                  isDisqualified: false,
+                  initialSeedNum: 19,
+                  players: [{ id: '3739330' }],
+                  standing: { placement: 17 },
+                },
+                seed: { seedNum: 19 },
+                standing: { stats: { score: { value: 2 } } },
+              },
+              {
+                entrant: {
+                  id: 'entrant-1',
+                  name: 'Rouxchov',
+                  isDisqualified: false,
+                  initialSeedNum: 10,
+                  players: [{ id: 'player-123' }],
+                  standing: { placement: 9 },
+                },
+                seed: { seedNum: 10 },
+                standing: { stats: { score: { value: 1 } } },
+              },
+            ],
+            games: [
+              {
+                id: 'game-1',
+                orderNum: 1,
+                winnerId: 2,
+                stage: { id: '999', name: 'Arena' },
+                selections: [],
+              },
+            ],
+          },
+        ],
+      },
+    },
+  })
+
+  const firstGame = (videogame: { id: string; name: string }) =>
+    mapPlayerRecap(playerId, playerHeader, [eventFor(videogame)]).player.tournaments[0].events[0].sets[0]
+      .games[0]
+
+  test('keeps stages for games that track them', () => {
+    expect(firstGame({ id: '1386', name: 'Super Smash Bros. Ultimate' }).stage?.name).toBe('Arena')
+  })
+
+  test('ignores stages for TEKKEN 8', () => {
+    expect(firstGame({ id: '49783', name: 'TEKKEN 8' }).stage).toBeNull()
+  })
+
+  test('ignores stages for Street Fighter 6', () => {
+    expect(firstGame({ id: '43868', name: 'Street Fighter 6' }).stage).toBeNull()
+  })
+})
