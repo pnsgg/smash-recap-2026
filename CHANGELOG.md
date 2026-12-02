@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.2](https://github.com/pnsgg/smash-recap-2026/compare/smash-recap-v1.10.1...smash-recap-v1.10.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **web:** explain when the browser cannot render the recap video ([#139](https://github.com/pnsgg/smash-recap-2026/issues/139)) ([1859dfc](https://github.com/pnsgg/smash-recap-2026/commit/1859dfcbacf4cee19f1c2d48bebb438bb9e98afb)), closes [#129](https://github.com/pnsgg/smash-recap-2026/issues/129)
+
 ## [1.10.1](https://github.com/pnsgg/smash-recap-2026/compare/smash-recap-v1.10.0...smash-recap-v1.10.1) (2026-11-19)
 
 
