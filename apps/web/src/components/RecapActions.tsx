@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RECAP_YEAR } from "../config";
 import { SHARE_TARGETS } from "../lib/share";
 import type { RecapData } from "../pages/Recap";
@@ -27,6 +27,9 @@ export function RecapActions({ ready, shareUrl, name, recap }: Props) {
   // The video is rendered in the browser too, frame by frame; it takes a while, so the button shows progress.
   const [videoProgress, setVideoProgress] = useState<number | null>(null);
   const [videoFailed, setVideoFailed] = useState(false);
+
+  const [videoUnsupported, setVideoUnsupported] = useState(false);
+  useEffect(() => setVideoUnsupported(typeof VideoEncoder === "undefined"), []);
   const rendering = imageStatus === "rendering" || videoProgress !== null;
 
   const downloadVideo = async () => {
@@ -34,12 +37,17 @@ export function RecapActions({ ready, shareUrl, name, recap }: Props) {
     setVideoFailed(false);
     setVideoProgress(0);
     try {
-      const [{ renderRecapVideo, recapVideoName }, { downloadBlob }] = await Promise.all([
+      const [{ renderRecapVideo, recapVideoName, VideoUnsupportedError }, { downloadBlob }] = await Promise.all([
         import("../lib/recapVideo"),
         import("../lib/recapImage"),
       ]);
-      const { blob, extension } = await renderRecapVideo(recap, { onProgress: setVideoProgress });
-      downloadBlob(blob, recapVideoName(recap, extension, RECAP_YEAR));
+      try {
+        const { blob, extension } = await renderRecapVideo(recap, { onProgress: setVideoProgress });
+        downloadBlob(blob, recapVideoName(recap, extension, RECAP_YEAR));
+      } catch (error) {
+        if (error instanceof VideoUnsupportedError) setVideoUnsupported(true);
+        else throw error;
+      }
     } catch (error) {
       console.error(error);
       setVideoFailed(true);
@@ -97,12 +105,14 @@ export function RecapActions({ ready, shareUrl, name, recap }: Props) {
 
       <div className="actions__group">
         <h2 className="actions__title">Keep the video</h2>
-        <button type="button" className="button button--ink" onClick={downloadVideo} disabled={!canRenderImage || rendering}>
+        <button type="button" className="button button--ink" onClick={downloadVideo} disabled={!canRenderImage || rendering || videoUnsupported}>
           {videoProgress === null ? "Download video" : `Rendering ${Math.floor(videoProgress * 100)}%`}
         </button>
-        <p className={videoFailed ? "actions__status actions__status--error" : "actions__status"} role="status">
-          {videoFailed
-            ? "The video could not be rendered in this browser. Try again, or use Chrome or Firefox."
+        <p className={videoFailed || videoUnsupported ? "actions__status actions__status--error" : "actions__status"} role="status">
+          {videoUnsupported
+            ? "This browser cannot make videos yet. Open this page in Chrome, or in any browser on a computer."
+            : videoFailed
+            ? "The video could not be rendered. Try again, or use another browser."
             : videoProgress !== null
               ? "Rendering the video on your device. Keep this tab open."
               : ""}

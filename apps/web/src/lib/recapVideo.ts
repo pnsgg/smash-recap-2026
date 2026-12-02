@@ -1,10 +1,35 @@
-import { canRenderMediaOnWeb, renderMediaOnWeb, type WebRendererContainer } from "@remotion/web-renderer";
+import {
+  canRenderMediaOnWeb,
+  renderMediaOnWeb,
+  type WebRendererContainer,
+  type WebRendererVideoCodec,
+} from "@remotion/web-renderer";
 import { PLAYER_RECAP_ARCADE, TOURNAMENT_ORGANIZER_RECAP_ARCADE } from "@video/constants";
 import { PlayerRecapArcadeComponent } from "@video/compositions/PlayerRecapArcade";
 import { timeline } from "@video/compositions/PlayerRecapArcade/timing";
 import { TournamentOrganizerRecapArcadeComponent } from "@video/compositions/TournamentOrganizerRecapArcade";
 import type { RecapData } from "../pages/Recap";
 import { fileSafe, recapGameSuffix } from "./recapImage";
+
+export class VideoUnsupportedError extends Error {
+  constructor() {
+    super("This browser cannot encode video");
+    this.name = "VideoUnsupportedError";
+  }
+}
+
+const FORMATS: { container: WebRendererContainer; videoCodec: WebRendererVideoCodec }[] = [
+  { container: "mp4", videoCodec: "h264" },
+  { container: "webm", videoCodec: "vp8" },
+];
+
+async function pickVideoFormat(width: number, height: number) {
+  for (const format of FORMATS) {
+    const check = await canRenderMediaOnWeb({ ...format, width, height, muted: true, videoBitrate: "high" });
+    if (check.canRender) return format;
+  }
+  return null;
+}
 
 /**
  * Renders a recap's video in the browser, frame by frame, and returns the file. Browser only and heavy:
@@ -17,9 +42,9 @@ export async function renderRecapVideo(
 ) {
   const config = input.kind === "player" ? PLAYER_RECAP_ARCADE : TOURNAMENT_ORGANIZER_RECAP_ARCADE;
   const { width, height } = config;
-  const mp4 = await canRenderMediaOnWeb({ container: "mp4", videoCodec: "h264", width, height, muted: true });
-  const container: WebRendererContainer = mp4.canRender ? "mp4" : "webm";
-  const videoCodec = mp4.canRender ? "h264" : "vp8";
+  const format = await pickVideoFormat(width, height);
+  if (!format) throw new VideoUnsupportedError();
+  const { container, videoCodec } = format;
   const options = {
     container,
     videoCodec,
