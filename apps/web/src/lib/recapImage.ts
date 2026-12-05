@@ -28,11 +28,11 @@ export async function renderRecapImage(input: RecapData, signal?: AbortSignal) {
   return still.blob({ format: "png" });
 }
 
-/** `smashrecap-2026-licane.png`, `smashrecap-2026-zain-melee.png`, `smashrecap-2026-licane-organizer.png`. */
+/** `startrecap-2026-licane.png`, `startrecap-2026-zain-melee.png`, `startrecap-2026-licane-organizer.png`. */
 export const recapImageName = (input: RecapData) => {
   const tag = fileSafe(input.recap.gamerTag);
   const kind = input.kind === "organizer" ? "-organizer" : recapGameSuffix(input);
-  return `smashrecap-${RECAP_YEAR}-${tag || "player"}${kind}.png`;
+  return `startrecap-${RECAP_YEAR}-${tag || "player"}${kind}.png`;
 };
 
 /** Lowercase letters, digits and dashes only, for file names. */

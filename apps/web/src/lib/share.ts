@@ -1,6 +1,6 @@
 const enc = encodeURIComponent;
 
-const HASHTAG = "#SmashRecap";
+const HASHTAG = "#StartRecap";
 
 /** The socials that can open a prefilled post from a link, in the order the page offers them. Instagram has no such link. */
 export const SHARE_TARGETS = [

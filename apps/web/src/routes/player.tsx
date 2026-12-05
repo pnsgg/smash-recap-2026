@@ -15,7 +15,7 @@ const HEAD_WAIT_MS = 2500;
 export async function loader({ params, request }: Route.LoaderArgs) {
   const discriminator = toDiscriminator(params.discriminator);
   const game = gameFromUrl(new URL(request.url));
-  // A game SmashRecap doesn't cover: the player's recap for the default game instead.
+  // A game StartRecap doesn't cover: the player's recap for the default game instead.
   if (!game) throw redirect(recapPath("player", discriminator));
   const url = `${siteOrigin(request)}${recapPath("player", discriminator, game)}`;
   const image = `${siteOrigin(request)}/player/${discriminator}/og.png${gameQuery(game)}`;
@@ -45,18 +45,18 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 export const meta: Route.MetaFunction = ({ loaderData }) => {
   const { url, image, game, preview, notFound } = loaderData;
   if (notFound) {
-    return [{ title: "No recap at this address · SmashRecap" }, { name: "robots", content: "noindex" }];
+    return [{ title: "No recap at this address · StartRecap" }, { name: "robots", content: "noindex" }];
   }
-  let description = `Every ${game.short} set this player fought on start.gg in ${RECAP_YEAR}, cut into a recap video. Make yours on SmashRecap.`;
+  let description = `Every ${game.short} set this player fought on start.gg in ${RECAP_YEAR}, cut into a recap video. Make yours on StartRecap.`;
   if (preview && preview.totalTournaments > 0) {
-    description = `${formatNumber(preview.totalTournaments)} tournaments and ${formatNumber(preview.totalSets)} ${game.short} sets on start.gg in ${RECAP_YEAR}. Watch the recap, then make yours on SmashRecap.`;
+    description = `${formatNumber(preview.totalTournaments)} tournaments and ${formatNumber(preview.totalSets)} ${game.short} sets on start.gg in ${RECAP_YEAR}. Watch the recap, then make yours on StartRecap.`;
   } else if (preview) {
-    description = `No ${game.name} sets on start.gg in ${RECAP_YEAR} yet. Make your own recap on SmashRecap.`;
+    description = `No ${game.name} sets on start.gg in ${RECAP_YEAR} yet. Make your own recap on StartRecap.`;
   }
   return pageMeta({
     title: preview
-      ? `${preview.name}’s ${RECAP_YEAR} ${game.short} season on SmashRecap`
-      : `A ${RECAP_YEAR} ${game.short} player recap on SmashRecap`,
+      ? `${preview.name}’s ${RECAP_YEAR} ${game.short} season on StartRecap`
+      : `A ${RECAP_YEAR} ${game.short} player recap on StartRecap`,
     description,
     url,
     image,

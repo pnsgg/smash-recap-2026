@@ -134,7 +134,7 @@ export function Hero({ preview, stats }: Props) {
                 lower third carrying the headline and the crawl under it. */}
             <div className="cab__power glass news">
               <span className="news__bug" aria-hidden="true">
-                SmashRecap {RECAP_YEAR}
+                StartRecap {RECAP_YEAR}
               </span>
               <Clock />
 

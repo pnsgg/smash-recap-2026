@@ -68,8 +68,8 @@ function RecapScreen({ kind, game = DEFAULT_GAME, initialName = null, shareUrl, 
     if (!loaded || !name) return;
     document.title =
       kind === "player"
-        ? `${name}’s ${RECAP_YEAR} ${game.short} season on SmashRecap`
-        : `${name}’s ${RECAP_YEAR} as an organiser on SmashRecap`;
+        ? `${name}’s ${RECAP_YEAR} ${game.short} season on StartRecap`
+        : `${name}’s ${RECAP_YEAR} as an organiser on StartRecap`;
   }, [loaded, name, kind, game]);
 
   // Remotion only runs in the browser, so the player mounts after hydration.

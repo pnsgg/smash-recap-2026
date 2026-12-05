@@ -1,10 +1,10 @@
-# SmashRecap 2026
+# StartRecap 2026
 
 Your 2026 season on start.gg, as a recap. Search a player or a tournament organizer and get their year: results,
 best finishes, rivals, characters, and as an organizer the tournaments, games and series they ran. Each recap
 plays as an animated video in the browser and downloads as one image to post.
 
-Live at [recap2026.pns.gg](https://recap2026.pns.gg).
+Live at [startrecap.gg](https://startrecap.gg).
 
 <p align="center">
   <img src="docs/images/player-card.png" alt="A player's recap image: name, season record, best finishes with UltRank tiers, head to heads, most wins over, characters played" width="440">
@@ -17,12 +17,12 @@ Games covered: Super Smash Bros. Ultimate, Melee, Brawl, Rivals of Aether and Ri
 
 A Bun monorepo:
 
-| Path | What it is |
-|---|---|
-| `apps/api` | [Elysia](https://elysiajs.com) API on Bun. Fetches a season from start.gg, computes the recap, caches it in Redis. In production it also serves the website. |
-| `apps/web` | The website, [React Router](https://reactrouter.com) in framework mode (server rendered), with link-preview images. |
-| `apps/remotion` | The recap video and the downloadable image, made with [Remotion](https://www.remotion.dev). The website plays and renders them in the browser. |
-| `packages/shared` | Types, the list of games and sample recaps shared by the other packages. |
+| Path              | What it is                                                                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `apps/api`        | [Elysia](https://elysiajs.com) API on Bun. Fetches a season from start.gg, computes the recap, caches it in Redis. In production it also serves the website. |
+| `apps/web`        | The website, [React Router](https://reactrouter.com) in framework mode (server rendered), with link-preview images.                                          |
+| `apps/remotion`   | The recap video and the downloadable image, made with [Remotion](https://www.remotion.dev). The website plays and renders them in the browser.               |
+| `packages/shared` | Types, the list of games and sample recaps shared by the other packages.                                                                                     |
 
 ```
 browser ──► web (React Router) ──► api (Elysia) ──► start.gg
@@ -72,28 +72,28 @@ bun run dev        # Remotion Studio
 
 ### Environment variables
 
-| Variable | Used by | Default | What it does |
-|---|---|---|---|
-| `RECAP_YEAR` | api | none, required | The season the recaps cover. |
-| `PORT` | api, web | `3001` | The API's port. The web server also uses it to reach the API on the same machine. |
-| `REDIS_URL` | api | `redis://localhost:6379` | Redis for the cache and the season stats (read by Bun). |
-| `WEB_BUILD_DIR` | api | `../web/build` | The website build the API serves. When it is missing, the API serves the API only. |
-| `API_URL` | web (server) | `http://localhost:$PORT` | Where the website's server finds the API. |
-| `VITE_API_URL` | web (browser) | the site's own origin | Where the browser finds the API. Only needed in development, when they are on different ports. |
-| `SITE_URL` | web | the request's origin | The public address used in link previews. Set it in production. |
+| Variable        | Used by       | Default                  | What it does                                                                                   |
+| --------------- | ------------- | ------------------------ | ---------------------------------------------------------------------------------------------- |
+| `RECAP_YEAR`    | api           | none, required           | The season the recaps cover.                                                                   |
+| `PORT`          | api, web      | `3001`                   | The API's port. The web server also uses it to reach the API on the same machine.              |
+| `REDIS_URL`     | api           | `redis://localhost:6379` | Redis for the cache and the season stats (read by Bun).                                        |
+| `WEB_BUILD_DIR` | api           | `../web/build`           | The website build the API serves. When it is missing, the API serves the API only.             |
+| `API_URL`       | web (server)  | `http://localhost:$PORT` | Where the website's server finds the API.                                                      |
+| `VITE_API_URL`  | web (browser) | the site's own origin    | Where the browser finds the API. Only needed in development, when they are on different ports. |
+| `SITE_URL`      | web           | the request's origin     | The public address used in link previews. Set it in production.                                |
 
 ## API
 
 All under `/api/v1`:
 
-| Route | Returns |
-|---|---|
-| `GET /players/search?gamertag=…` | Players matching a tag. |
-| `GET /players/:slug/recap?videogameId=…` | A player's recap for one game (`1386` is Ultimate). |
-| `GET /players/:slug/summary` | A short summary of the player, for link previews. |
-| `GET /tournament-organizers/:slug/recap` | An organizer's recap. |
-| `GET /tournament-organizers/:slug/summary` | A short summary of the organizer. |
-| `GET /stats` | How many recaps were made this season. |
+| Route                                      | Returns                                             |
+| ------------------------------------------ | --------------------------------------------------- |
+| `GET /players/search?gamertag=…`           | Players matching a tag.                             |
+| `GET /players/:slug/recap?videogameId=…`   | A player's recap for one game (`1386` is Ultimate). |
+| `GET /players/:slug/summary`               | A short summary of the player, for link previews.   |
+| `GET /tournament-organizers/:slug/recap`   | An organizer's recap.                               |
+| `GET /tournament-organizers/:slug/summary` | A short summary of the organizer.                   |
+| `GET /stats`                               | How many recaps were made this season.              |
 
 `:slug` is the start.gg user slug (the `user/xxxxxxxx` part of a profile URL).
 
@@ -139,14 +139,14 @@ CI runs both on every pull request and builds the Docker image.
 One container serves the API and the website, built from `apps/api/Dockerfile`. Docker Compose runs it with Redis,
 the app on http://localhost:3003:
 
-| Profile | Command | Starts |
-|---|---|---|
-| `prod` | `docker compose --profile prod up -d` | The published image, `ghcr.io/pnsgg/smash-recap-2026:main`, and Redis |
+| Profile | Command                                        | Starts                                                                 |
+| ------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
+| `prod`  | `docker compose --profile prod up -d`          | The published image, `ghcr.io/pnsgg/smash-recap-2026:main`, and Redis  |
 | `local` | `docker compose --profile local up -d --build` | An image built from your checkout, `smash-recap-2026:local`, and Redis |
-| `dev` | `docker compose --profile dev up -d` | Redis and RedisInsight only, for [Getting started](#getting-started) |
+| `dev`   | `docker compose --profile dev up -d`           | Redis and RedisInsight only, for [Getting started](#getting-started)   |
 
 `APP_TAG` picks the published image's tag, for example `APP_TAG=smash-recap-v1.10.0`. The `main` tag follows every
-push to `main`. `RECAP_YEAR` (default `2026`) and `SITE_URL` (default `https://recap2026.pns.gg`) are passed to the
+push to `main`. `RECAP_YEAR` (default `2026`) and `SITE_URL` (default `https://startrecap.gg`) are passed to the
 app. Redis keeps its data in the `redis-data` volume, so the cache and the season stats survive a restart.
 
 Releases are made with [release-please](https://github.com/googleapis/release-please): merging its pull request

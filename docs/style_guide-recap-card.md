@@ -15,7 +15,7 @@ arcade stills.
    - A grid of rounded panels under it, each with a title bar: head to heads with big W-L pills,
      a "best wins" grid of character icons with a `x3` count, characters used.
    - One saturated theme over a patterned ground; everything aligned to a few columns.
-2. **SmashRecap brand** (`style_guide-player-arcade.md`, `apps/web/src/styles/global.css`): the
+2. **StartRecap brand** (`style_guide-player-arcade.md`, `apps/web/src/styles/global.css`): the
    palette, the display face and the arcade vocabulary stay, so the card is ours.
 
 ## Hybrid rules

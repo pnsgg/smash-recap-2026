@@ -7,7 +7,7 @@ export function loader() {
 }
 
 export const meta: Route.MetaFunction = () => [
-  { title: "404%: past the blast zone · SmashRecap" },
+  { title: "404%: past the blast zone · StartRecap" },
   { name: "robots", content: "noindex" },
 ];
 

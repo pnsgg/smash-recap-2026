@@ -4,7 +4,7 @@ x-app: &app
   environment:
     PORT: 3001
     RECAP_YEAR: ${RECAP_YEAR:-2026}
-    SITE_URL: ${SITE_URL:-https://recap2026.pns.gg}
+    SITE_URL: ${SITE_URL:-https://startrecap.gg}
     REDIS_URL: redis://redis:6379
   depends_on:
     - redis

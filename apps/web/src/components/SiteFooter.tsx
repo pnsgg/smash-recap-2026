@@ -78,7 +78,7 @@ export function SiteFooter() {
       </div>
 
       <div className="credits__plate">
-        <FitText className="credits__name">SmashRecap</FitText>
+        <FitText className="credits__name">StartRecap</FitText>
       </div>
     </footer>
   );
