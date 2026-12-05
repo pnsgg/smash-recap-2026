@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.11.1](https://github.com/pnsgg/smash-recap-2026/compare/smash-recap-v1.11.0...smash-recap-v1.11.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **web:** download the recap video as an MP4 under 5 MB ([6070d68](https://github.com/pnsgg/smash-recap-2026/commit/6070d68372ead0a788aa3fcd2b02f23f78baac9d))
+* **web:** download the recap video as an MP4 under 5 MB ([c972e45](https://github.com/pnsgg/smash-recap-2026/commit/c972e4583b8781f6c104361bb69325a049deac8e))
+
 ## [1.11.0](https://github.com/pnsgg/smash-recap-2026/compare/smash-recap-v1.10.2...smash-recap-v1.11.0) (2026-12-05)
 
 
