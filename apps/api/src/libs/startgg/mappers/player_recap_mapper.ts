@@ -27,6 +27,7 @@ import {
 } from '#libs/ids'
 import type { PlayerId } from '#libs/ids'
 import type { getEvent } from '#libs/startgg/queries/get_event'
+import { tracksStages } from '#libs/startgg/videogames'
 import { append } from '#plugins/wide_event'
 
 export type EventResult = Exclude<ResultOf<typeof getEvent>['event'], null | undefined>
@@ -255,7 +256,8 @@ function mapEvent(
       entrantIdToPlayerId,
       participantsMap,
       targetPlayerId,
-      characterImages
+      characterImages,
+      tracksStages(videogameId)
     )
     if (mappedSet) sets.push(mappedSet)
   }
@@ -281,7 +283,8 @@ function mapSet(
   entrantIdToPlayerId: Map<string, PlayerId>,
   participantsMap: Map<string, Participant>,
   targetPlayerId: PlayerId,
-  characterImages: CharacterImageLookup
+  characterImages: CharacterImageLookup,
+  stagesTracked: boolean
 ): Set | null {
   const competitors = new Map<PlayerId, SetPlayer>()
 
@@ -352,7 +355,7 @@ function mapSet(
   const games: Game[] = []
   for (const rawGame of rawSet.games || []) {
     if (!rawGame) continue
-    const mappedGame = mapGame(rawGame, entrantIdToPlayerId, characterImages)
+    const mappedGame = mapGame(rawGame, entrantIdToPlayerId, characterImages, stagesTracked)
     if (mappedGame) games.push(mappedGame)
   }
 
@@ -381,14 +384,15 @@ function mapSet(
 function mapGame(
   rawGame: GameResult,
   entrantIdToPlayerId: Map<string, PlayerId>,
-  characterImages: CharacterImageLookup
+  characterImages: CharacterImageLookup,
+  stagesTracked: boolean
 ): Game | null {
   const gameWinnerPlayerId = rawGame.winnerId
     ? entrantIdToPlayerId.get(rawGame.winnerId.toString())
     : null
 
   let stage: Stage | null = null
-  if (rawGame.stage) {
+  if (stagesTracked && rawGame.stage) {
     const stageId = rawGame.stage.id?.toString()
     if (!stageId) throw new Error('Stage ID is missing')
 

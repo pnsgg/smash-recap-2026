@@ -25,7 +25,7 @@ type Props = {
   autoFocus?: boolean;
 };
 
-/** The picker's sections: the Smash games, then the Rivals ones. */
+/** The picker's sections, one per series in GAMES order: Smash, Rivals, Tekken, then Street Fighter. */
 const SERIES = [...new Set(GAMES.map((game) => game.series))].map((series) => ({
   series,
   games: GAMES.filter((game) => game.series === series),
