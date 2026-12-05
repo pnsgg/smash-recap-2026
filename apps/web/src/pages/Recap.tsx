@@ -177,7 +177,7 @@ function RecapScreen({ kind, game = DEFAULT_GAME, initialName = null, shareUrl, 
         <section className="recap__side" aria-labelledby="recap-title">
           <div className="recap__intro">
             <h1 id="recap-title" className="recap__title">
-              {name ? `${name}’s ${RECAP_YEAR}` : notFound ? "No recap at this address" : `Loading a ${RECAP_YEAR} recap`}
+              {name ? `${name}'s ${RECAP_YEAR}` : notFound ? "No recap at this address" : `Loading a ${RECAP_YEAR} recap`}
             </h1>
             <p className="recap__summary">
               {loaded

@@ -23,9 +23,11 @@
   margin-left: auto;
 }
 
+/* The monitor and the results as one block, centred: the results column stops at its own width. */
 .recap__main {
   display: grid;
-  grid-template-columns: auto minmax(20rem, 1fr);
+  grid-template-columns: auto minmax(20rem, 36rem);
+  justify-content: center;
   gap: clamp(1.5rem, 1rem + 3vw, 4.5rem);
   align-items: center;
   padding: var(--gutter) var(--margin) calc(var(--frame) + var(--gutter));
@@ -213,6 +215,7 @@
 @media (max-width: 960px) {
   .recap__main {
     grid-template-columns: 1fr;
+    justify-content: stretch;
     align-items: start;
   }
 
