@@ -14,16 +14,29 @@ const ROWS = 46;
 const PX = 13;
 
 const TEST_LINES = [
-  { text: "SMASHRECAP 2026", status: "" },
+  { text: "STARTRECAP 2026", status: "" },
   { text: "ROM", status: "OK" },
   { text: "RAM", status: "OK" },
   { text: "START.GG LINK", status: "OK" },
   { text: "SEASON DATA", status: "OK" },
 ] as const;
 
-const BARS = [color.ink, color.gold, color.osd, color.cyan, color.accent, color.accentEdge, color.raised2, color.ground];
+const BARS = [
+  color.ink,
+  color.gold,
+  color.osd,
+  color.cyan,
+  color.accent,
+  color.accentEdge,
+  color.raised2,
+  color.ground,
+];
 
-const SelfTest: React.FC<{ t: number; tag: string; slot: string }> = ({ t, tag, slot }) => {
+const SelfTest: React.FC<{ t: number; tag: string; slot: string }> = ({
+  t,
+  tag,
+  slot,
+}) => {
   const line = (i: number) => TEST_AT + 6 + i * 12;
   const loadingAt = line(TEST_LINES.length);
   return (
@@ -37,20 +50,53 @@ const SelfTest: React.FC<{ t: number; tag: string; slot: string }> = ({ t, tag, 
           backgroundPosition: "-1px -1px",
         }}
       />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 30, height: 56, display: "flex" }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: 30,
+          height: 56,
+          display: "flex",
+        }}
+      >
         {BARS.map((fill, i) => (
-          <div key={fill} style={{ flex: 1, backgroundColor: fill, transform: `scaleY(${snap(t, i * 2)})`, transformOrigin: "top" }} />
+          <div
+            key={fill}
+            style={{
+              flex: 1,
+              backgroundColor: fill,
+              transform: `scaleY(${snap(t, i * 2)})`,
+              transformOrigin: "top",
+            }}
+          />
         ))}
       </div>
       <div style={{ position: "absolute", left: 60, top: 140, width: 480 }}>
         {TEST_LINES.map((row, i) =>
           t >= line(i) ? (
-            <div key={row.text} style={{ display: "flex", ...display(32, color.osd), height: 48 }}>
+            <div
+              key={row.text}
+              style={{ display: "flex", ...display(32, color.osd), height: 48 }}
+            >
               <div>{row.text}</div>
               {row.status ? (
                 <>
-                  <div style={{ flex: 1, margin: "0 10px", borderBottom: `4px dotted ${color.raised2}`, height: 22 }} />
-                  <div style={{ color: t >= line(i) + 4 ? color.osd : "transparent" }}>{row.status}</div>
+                  <div
+                    style={{
+                      flex: 1,
+                      margin: "0 10px",
+                      borderBottom: `4px dotted ${color.raised2}`,
+                      height: 22,
+                    }}
+                  />
+                  <div
+                    style={{
+                      color: t >= line(i) + 4 ? color.osd : "transparent",
+                    }}
+                  >
+                    {row.status}
+                  </div>
                 </>
               ) : null}
             </div>
@@ -60,10 +106,25 @@ const SelfTest: React.FC<{ t: number; tag: string; slot: string }> = ({ t, tag, 
           <div style={{ marginTop: 22 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <Chip text={slot} />
-              <div style={display(32, color.ink)}>LOADING {displayCase(tag)}</div>
-              <div style={{ width: 16, height: 28, backgroundColor: blink(t * 2) ? color.ink : "transparent" }} />
+              <div style={display(32, color.ink)}>
+                LOADING {displayCase(tag)}
+              </div>
+              <div
+                style={{
+                  width: 16,
+                  height: 28,
+                  backgroundColor: blink(t * 2) ? color.ink : "transparent",
+                }}
+              />
             </div>
-            <div style={{ marginTop: 18, height: 20, outline: `3px solid ${color.casingDeep}`, backgroundColor: color.raised }}>
+            <div
+              style={{
+                marginTop: 18,
+                height: 20,
+                outline: `3px solid ${color.casingDeep}`,
+                backgroundColor: color.raised,
+              }}
+            >
               <div
                 style={{
                   width: `${Math.floor(interpolate(t, [loadingAt, PAINT_AT], [0, 10], clamp)) * 10}%`,
@@ -80,7 +141,16 @@ const SelfTest: React.FC<{ t: number; tag: string; slot: string }> = ({ t, tag, 
 };
 
 const NoAvatar: React.FC = () => (
-  <div style={{ width: ROWS * PX, height: ROWS * PX, backgroundColor: color.raised, display: "flex", alignItems: "center", justifyContent: "center" }}>
+  <div
+    style={{
+      width: ROWS * PX,
+      height: ROWS * PX,
+      backgroundColor: color.raised,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+    }}
+  >
     <PixelText text="1" px={40} fill={color.accentEdge} />
   </div>
 );
@@ -107,11 +177,21 @@ export const InsertCoin: React.FC<ActProps> = ({ t, data }) => (
   />
 );
 
-export const Intro: React.FC<IntroProps> = ({ t, tag, prefix, avatarUrl, slot, role, subtitle }) => {
+export const Intro: React.FC<IntroProps> = ({
+  t,
+  tag,
+  prefix,
+  avatarUrl,
+  slot,
+  role,
+  subtitle,
+}) => {
   if (t < PAINT_AT) return <SelfTest t={t} tag={tag} slot={slot} />;
 
   const since = t - PAINT_AT;
-  const painted = Math.floor(interpolate(since, [0, PAINT_FRAMES], [0, ROWS], clamp));
+  const painted = Math.floor(
+    interpolate(since, [0, PAINT_FRAMES], [0, ROWS], clamp),
+  );
   const name = displayCase(tag);
   const nameSize = fitDisplay(name, 96, 500);
   const enter = since - PAINT_FRAMES;
@@ -119,14 +199,44 @@ export const Intro: React.FC<IntroProps> = ({ t, tag, prefix, avatarUrl, slot, r
   return (
     <>
       {/* The portrait, painted top to bottom with the beam's bright edge leading */}
-      <div style={{ position: "absolute", left: (600 - ROWS * PX) / 2, top: (600 - ROWS * PX) / 2, clipPath: `inset(0 0 ${(ROWS - painted) * PX}px 0)` }}>
-        <PixelImage src={avatarUrl} rows={ROWS} px={PX} mode="photo" levels={6} fallback={<NoAvatar />} />
+      <div
+        style={{
+          position: "absolute",
+          left: (600 - ROWS * PX) / 2,
+          top: (600 - ROWS * PX) / 2,
+          clipPath: `inset(0 0 ${(ROWS - painted) * PX}px 0)`,
+        }}
+      >
+        <PixelImage
+          src={avatarUrl}
+          rows={ROWS}
+          px={PX}
+          mode="photo"
+          levels={6}
+          fallback={<NoAvatar />}
+        />
       </div>
       {painted < ROWS ? (
-        <div style={{ position: "absolute", left: 0, right: 0, top: (600 - ROWS * PX) / 2 + painted * PX, height: PX, backgroundColor: color.ink }} />
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: (600 - ROWS * PX) / 2 + painted * PX,
+            height: PX,
+            backgroundColor: color.ink,
+          }}
+        />
       ) : null}
       {/* Darker lines across the picture so the type over it reads */}
-      <div style={{ position: "absolute", inset: 0, backgroundColor: color.ground, opacity: interpolate(enter, [0, 8], [0, 0.35], clamp) }} />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundColor: color.ground,
+          opacity: interpolate(enter, [0, 8], [0, 0.35], clamp),
+        }}
+      />
 
       {/* Player 1 enters */}
       <div
@@ -142,7 +252,11 @@ export const Intro: React.FC<IntroProps> = ({ t, tag, prefix, avatarUrl, slot, r
         }}
       >
         <Chip text={slot} size={32} />
-        <div style={{ ...display(32), textShadow: `4px 4px 0 ${color.ground}` }}>{role}</div>
+        <div
+          style={{ ...display(32), textShadow: `4px 4px 0 ${color.ground}` }}
+        >
+          {role}
+        </div>
       </div>
 
       <div
@@ -158,12 +272,42 @@ export const Intro: React.FC<IntroProps> = ({ t, tag, prefix, avatarUrl, slot, r
           transformOrigin: "left",
         }}
       />
-      <div style={{ position: "absolute", left: 44, top: 380, transform: "rotate(-4deg)", transformOrigin: "left" }}>
-        {prefix ? <div style={{ ...display(32, color.ground), opacity: snap(enter, 8) }}>{displayCase(prefix)}</div> : null}
+      <div
+        style={{
+          position: "absolute",
+          left: 44,
+          top: 380,
+          transform: "rotate(-4deg)",
+          transformOrigin: "left",
+        }}
+      >
+        {prefix ? (
+          <div
+            style={{ ...display(32, color.ground), opacity: snap(enter, 8) }}
+          >
+            {displayCase(prefix)}
+          </div>
+        ) : null}
         <div style={{ marginTop: 6 }}>
-          <Slam frame={enter} at={10} text={name} style={display(nameSize, color.ink)} fill={color.ink} />
+          <Slam
+            frame={enter}
+            at={10}
+            text={name}
+            style={display(nameSize, color.ink)}
+            fill={color.ink}
+          />
         </div>
-        <div style={{ fontFamily: font.text, fontWeight: 800, fontSize: 18, letterSpacing: "0.08em", color: color.ground, marginTop: 10, opacity: snap(enter, 18) }}>
+        <div
+          style={{
+            fontFamily: font.text,
+            fontWeight: 800,
+            fontSize: 18,
+            letterSpacing: "0.08em",
+            color: color.ground,
+            marginTop: 10,
+            opacity: snap(enter, 18),
+          }}
+        >
           {subtitle}
         </div>
       </div>

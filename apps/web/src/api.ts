@@ -18,7 +18,7 @@ export const recapPath = (kind: RecapKind, discriminator: string, game?: Game) =
 
 /**
  * The game a player recap address asks for: the default one with no `videogameId`, null for a
- * game SmashRecap doesn't cover.
+ * game StartRecap doesn't cover.
  */
 export const gameFromUrl = (url: URL): Game | null => {
   const id = url.searchParams.get("videogameId");

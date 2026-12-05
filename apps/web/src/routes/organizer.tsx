@@ -35,18 +35,18 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 export const meta: Route.MetaFunction = ({ loaderData }) => {
   const { url, preview, notFound } = loaderData;
   if (notFound) {
-    return [{ title: "No recap at this address · SmashRecap" }, { name: "robots", content: "noindex" }];
+    return [{ title: "No recap at this address · StartRecap" }, { name: "robots", content: "noindex" }];
   }
-  let description = `Every bracket this organiser ran on start.gg in ${RECAP_YEAR}, cut into a recap video. Make yours on SmashRecap.`;
+  let description = `Every bracket this organiser ran on start.gg in ${RECAP_YEAR}, cut into a recap video. Make yours on StartRecap.`;
   if (preview && preview.totalTournaments > 0) {
-    description = `${formatNumber(preview.totalTournaments)} tournaments organised on start.gg in ${RECAP_YEAR}. Watch the recap, then make yours on SmashRecap.`;
+    description = `${formatNumber(preview.totalTournaments)} tournaments organised on start.gg in ${RECAP_YEAR}. Watch the recap, then make yours on StartRecap.`;
   } else if (preview) {
-    description = `No tournaments organised on start.gg in ${RECAP_YEAR} yet. Make your own recap on SmashRecap.`;
+    description = `No tournaments organised on start.gg in ${RECAP_YEAR} yet. Make your own recap on StartRecap.`;
   }
   return pageMeta({
     title: preview
-      ? `${preview.name}’s ${RECAP_YEAR} as an organiser on SmashRecap`
-      : `A ${RECAP_YEAR} organiser recap on SmashRecap`,
+      ? `${preview.name}’s ${RECAP_YEAR} as an organiser on StartRecap`
+      : `A ${RECAP_YEAR} organiser recap on StartRecap`,
     description,
     url,
     image: `${url}/og.png`,

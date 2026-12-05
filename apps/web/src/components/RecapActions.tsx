@@ -16,7 +16,7 @@ type Props = {
 
 export function RecapActions({ ready, shareUrl, name, recap }: Props) {
   const season = recap?.kind === "player" ? recap.game.short : "Smash";
-  const shareText = `${name}’s ${RECAP_YEAR} ${season} season, replayed on SmashRecap`;
+  const shareText = `${name}’s ${RECAP_YEAR} ${season} season, replayed on StartRecap`;
 
   // One flow: the card is saved, then a post opens to attach it to. One image fits every social.
   // The image is drawn in the browser by Remotion; its renderer only loads on the first click.

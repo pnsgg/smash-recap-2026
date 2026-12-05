@@ -46,7 +46,7 @@ export function NotFound() {
             Past the blast zone
           </span>
         </h1>
-        <p className="lost__text">Nothing lives at this address on SmashRecap.</p>
+        <p className="lost__text">Nothing lives at this address on StartRecap.</p>
         <Link className="button" to="/">
           Respawn on the home page
         </Link>

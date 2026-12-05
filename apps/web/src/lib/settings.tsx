@@ -4,7 +4,7 @@ import { setSoundEnabled } from "./sound";
 type Settings = { crt: boolean; sound: boolean };
 type Ctx = Settings & { toggle: (key: keyof Settings) => void };
 
-const KEY = "smashrecap:settings";
+const KEY = "startrecap:settings";
 const DEFAULTS: Settings = { crt: true, sound: false };
 
 const SettingsContext = createContext<Ctx>({ ...DEFAULTS, toggle: () => {} });

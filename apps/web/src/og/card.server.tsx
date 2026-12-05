@@ -88,7 +88,7 @@ function Card({ kicker, title, figure, subtitle }: CardContent) {
         >
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <div style={{ width: 22, height: 22, backgroundColor: C.redInk }} />
-            <div style={{ fontFamily: DISPLAY, fontWeight: 400, fontSize: 48, letterSpacing: -1 }}>SmashRecap</div>
+            <div style={{ fontFamily: DISPLAY, fontWeight: 400, fontSize: 48, letterSpacing: -1 }}>StartRecap</div>
           </div>
           <div style={{ fontFamily: TEXT, fontWeight: 700, fontSize: 28 }}>{kicker}</div>
         </div>

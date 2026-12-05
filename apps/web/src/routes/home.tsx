@@ -15,11 +15,11 @@ export function loader({ request }: Route.LoaderArgs) {
 
 export const meta: Route.MetaFunction = ({ loaderData }) =>
   pageMeta({
-    title: `SmashRecap: your ${RECAP_YEAR} start.gg season as a video`,
-    description: `SmashRecap reads every set you played or bracket you ran on start.gg in ${RECAP_YEAR} and turns it into your own recap video.`,
+    title: `StartRecap: your ${RECAP_YEAR} start.gg season as a video`,
+    description: `StartRecap reads every set you played or bracket you ran on start.gg in ${RECAP_YEAR} and turns it into your own recap video.`,
     url: `${loaderData.origin}/`,
     image: `${loaderData.origin}/og.png`,
-    imageAlt: `SmashRecap: replay your ${RECAP_YEAR} season`,
+    imageAlt: `StartRecap: replay your ${RECAP_YEAR} season`,
   });
 
 export default function HomeRoute({ loaderData }: Route.ComponentProps) {

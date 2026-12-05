@@ -76,9 +76,9 @@ export async function renderRecapVideo(
   return { blob: await result.getBlob(), extension: container };
 }
 
-/** `smashrecap-2026-licane.mp4`, `smashrecap-2026-zain-melee.mp4`, `smashrecap-2026-licane-organizer.webm`. */
+/** `startrecap-2026-licane.mp4`, `startrecap-2026-zain-melee.mp4`, `startrecap-2026-licane-organizer.webm`. */
 export const recapVideoName = (input: RecapData, extension: string, year: number) => {
   const tag = fileSafe(input.recap.gamerTag);
   const kind = input.kind === "organizer" ? "-organizer" : recapGameSuffix(input);
-  return `smashrecap-${year}-${tag || "player"}${kind}.${extension}`;
+  return `startrecap-${year}-${tag || "player"}${kind}.${extension}`;
 };
