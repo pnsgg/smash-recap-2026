@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.11.0](https://github.com/pnsgg/smash-recap-2026/compare/smash-recap-v1.10.2...smash-recap-v1.11.0) (2026-12-05)
+
+
+### Features
+
+* support Tekken 8 and SF6 recaps ([536ad82](https://github.com/pnsgg/smash-recap-2026/commit/536ad82f3d20ab8be61921647e7df146acb6cad9))
+
+
+### Miscellaneous Chores
+
+* release 1.11.0 ([438a19a](https://github.com/pnsgg/smash-recap-2026/commit/438a19a72e3bab387e0c1d14a80080a567e5946a))
+
 ## [1.10.2](https://github.com/pnsgg/smash-recap-2026/compare/smash-recap-v1.10.1...smash-recap-v1.10.2) (2026-12-02)
 
 
