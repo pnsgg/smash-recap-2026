@@ -160,12 +160,15 @@ export function presentTournamentOrganizerRecap(to: TournamentOrganizer) {
 }
 
 export function presentPlayerSummary(recap: ReturnType<typeof presentPlayerRecap>) {
+  const main = recap.mostPlayedCharacters[0]
   return {
     id: recap.id,
     prefix: recap.prefix,
     gamerTag: recap.gamerTag,
+    avatarUrl: recap.avatarUrl,
     totalTournaments: recap.totalTournaments,
     totalSets: recap.totalSets,
+    mainCharacter: main ? { characterName: main.characterName, renderUrl: main.renderUrl } : null,
   }
 }
 
@@ -173,6 +176,7 @@ export function presentTournamentOrganizerSummary(recap: ReturnType<typeof prese
   return {
     id: recap.id,
     gamerTag: recap.gamerTag,
+    avatarUrl: recap.avatarUrl,
     totalTournaments: recap.totalTournaments,
   }
 }

@@ -1,8 +1,8 @@
 import { DEFAULT_GAME } from "@shared";
 import { fetchPlayerSummary, gameFromUrl, toDiscriminator } from "../api";
 import { RECAP_YEAR } from "../config";
-import { displayName, formatNumber } from "../lib/stats";
-import { cardResponse } from "../og/card.server";
+import { formatNumber } from "../lib/stats";
+import { cardResponse, inlineImage } from "../og/card.server";
 import type { Route } from "./+types/og.player";
 
 /** Previews fetch the image after the page, so it can wait a little longer for a fresh recap. */
@@ -15,29 +15,43 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const kicker = `${game.short} player recap ${RECAP_YEAR}`;
 
   if (result.status === "not-found") {
-    return cardResponse({ kicker, title: "No signal", subtitle: "There is no start.gg account at this address." }, "not-found");
+    return cardResponse(
+      { layout: "poster", kicker, title: "No signal", subtitle: "There is no start.gg account at this address." },
+      "not-found",
+    );
   }
   if (result.status === "unavailable") {
     return cardResponse(
-      { kicker, title: `A ${RECAP_YEAR} season, replayed`, subtitle: `Every ${game.short} set fought on start.gg this year, cut into one video.` },
+      {
+        layout: "poster",
+        kicker,
+        title: "Replay a",
+        accent: `${RECAP_YEAR} season`,
+        subtitle: `Every ${game.short} set fought on start.gg this year, cut into one video.`,
+      },
       "pending",
     );
   }
 
   const summary = result.data;
-  const title = displayName(summary.prefix, summary.gamerTag);
-  if (summary.totalSets === 0) {
-    return cardResponse({ kicker, title, subtitle: `No ${game.name} sets on start.gg in ${RECAP_YEAR} yet.` }, "final");
-  }
+  const [avatarUrl, renderUrl] = await Promise.all([
+    inlineImage(summary.avatarUrl),
+    inlineImage(summary.mainCharacter?.renderUrl),
+  ]);
   return cardResponse(
     {
-      kicker,
-      title,
-      figure: {
-        value: formatNumber(summary.totalSets),
-        label: summary.totalSets === 1 ? "set played" : "sets played",
-        detail: `across ${formatNumber(summary.totalTournaments)} start.gg tournaments in ${RECAP_YEAR}`,
-      },
+      layout: "profile",
+      kicker: `Season ${RECAP_YEAR} · ${game.name}`,
+      prefix: summary.prefix,
+      name: summary.gamerTag,
+      slot: "1P",
+      caption: summary.mainCharacter?.characterName ?? null,
+      avatarUrl,
+      renderUrl,
+      stats: [
+        { label: "Tournaments", value: formatNumber(summary.totalTournaments) },
+        { label: "Sets played", value: formatNumber(summary.totalSets), gold: true },
+      ],
     },
     "final",
   );
