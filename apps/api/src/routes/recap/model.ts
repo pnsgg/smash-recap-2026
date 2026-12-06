@@ -206,14 +206,17 @@ export const playerSummaryResponseSchema = t.Object({
   id: t.String(),
   prefix: t.Nullable(t.String()),
   gamerTag: t.String(),
+  avatarUrl: t.Nullable(t.String()),
   totalTournaments: t.Number(),
   totalSets: t.Number(),
+  mainCharacter: t.Nullable(t.Object({ characterName: t.String(), renderUrl: t.Nullable(t.String()) })),
 })
 export type PlayerSummaryResponse = UnwrapSchema<typeof playerSummaryResponseSchema>
 
 export const tournamentOrganizerSummaryResponseSchema = t.Object({
   id: t.String(),
   gamerTag: t.String(),
+  avatarUrl: t.Nullable(t.String()),
   totalTournaments: t.Number(),
 })
 export type TournamentOrganizerSummaryResponse = UnwrapSchema<typeof tournamentOrganizerSummaryResponseSchema>
