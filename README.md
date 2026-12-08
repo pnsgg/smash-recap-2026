@@ -7,8 +7,8 @@ plays as an animated video in the browser and downloads as one image to post.
 Live at [startrecap.gg](https://startrecap.gg).
 
 <p align="center">
-  <img src="docs/images/player-card.png" alt="A player's recap image: name, season record, best finishes with UltRank tiers, head to heads, most wins over, characters played" width="440">
-  <img src="docs/images/organizer-card.png" alt="A tournament organizer's recap image: tournaments, events and games run, biggest tournaments, tournaments by month, series" width="440">
+  <img src="docs/images/player-card.png" alt="A player's recap image: name, sets won-lost, clean sweeps, last game won, best upset, best finishes with UltRank tiers and the players beaten, main and next characters, profile picture and ranking" width="440">
+  <img src="docs/images/organizer-card.png" alt="A tournament organizer's recap image: events and games run, top series, biggest tournaments by attendees, games run with their events, profile picture and tournaments run" width="440">
 </p>
 
 Games covered:
