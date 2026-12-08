@@ -43,9 +43,11 @@ const Card: React.FC<{ card: CardContent }> = ({ card }) => {
 
 const playerCard = (recap: PlayerRecapProps, videogameId: string): CardContent => {
   const main = recap.mostPlayedCharacters[0];
+  const game = findGame(videogameId);
+  const ranking = recap.rankings[0] ?? null;
   return {
     layout: "profile",
-    kicker: `Season ${YEAR} · ${findGame(videogameId)?.name ?? ""}`,
+    kicker: `Season ${YEAR} · ${game?.short ?? ""}`,
     prefix: recap.prefix,
     name: recap.gamerTag,
     slot: "1P",
@@ -54,19 +56,24 @@ const playerCard = (recap: PlayerRecapProps, videogameId: string): CardContent =
     renderUrl: main?.renderUrl ?? null,
     stats: [
       { label: "Tournaments", value: recap.totalTournaments.toLocaleString("en-US") },
-      { label: "Sets played", value: recap.totalSets.toLocaleString("en-US"), gold: true },
+      { label: "Sets won-lost", value: `${recap.setRecord.won}-${recap.setRecord.lost}` },
+      ...(ranking ? [{ label: "Rank", value: String(ranking.rank) }] : []),
     ],
   };
 };
 
 const organizerCard = (recap: TournamentOrganizerRecapProps): CardContent => ({
   layout: "profile",
-  kicker: `Season ${YEAR} · Tournament organiser`,
+  kicker: `Season ${YEAR}`,
   name: recap.gamerTag,
   slot: "TO",
-  caption: recap.gamerTag,
+  caption: "Tournament organizer",
   avatarUrl: recap.avatarUrl,
-  stats: [{ label: "Tournaments run", value: recap.totalTournaments.toLocaleString("en-US"), gold: true }],
+  stats: [
+    { label: "Tournaments run", value: recap.totalTournaments.toLocaleString("en-US") },
+    { label: "Events", value: recap.gamesOrganized.reduce((sum, game) => sum + game.count, 0).toLocaleString("en-US") },
+    { label: "Games run", value: String(recap.gamesOrganized.length) },
+  ],
 });
 
 const CARDS: { id: string; card: CardContent }[] = [

@@ -38,10 +38,11 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     inlineImage(summary.avatarUrl),
     inlineImage(summary.mainCharacter?.renderUrl),
   ]);
+  const ranking = summary.ranking;
   return cardResponse(
     {
       layout: "profile",
-      kicker: `Season ${RECAP_YEAR} · ${game.name}`,
+      kicker: `Season ${RECAP_YEAR} · ${game.short}`,
       prefix: summary.prefix,
       name: summary.gamerTag,
       slot: "1P",
@@ -50,7 +51,8 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       renderUrl,
       stats: [
         { label: "Tournaments", value: formatNumber(summary.totalTournaments) },
-        { label: "Sets played", value: formatNumber(summary.totalSets), gold: true },
+        { label: "Sets won-lost", value: `${summary.setsWon}-${summary.setsLost}` },
+        ...(ranking ? [{ label: "Rank", value: String(ranking.rank) }] : []),
       ],
     },
     "final",

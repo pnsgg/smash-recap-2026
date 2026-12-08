@@ -54,234 +54,229 @@ const pixelDataUri = (text: string, color: string, px: number) => {
 export const W = OG_SIZE.width;
 export const H = OG_SIZE.height;
 
-const GROUND = svgUri(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>` +
-    `<pattern id="c" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="${C.raised}"/><rect x="24" y="24" width="24" height="24" fill="${C.raised}"/></pattern>` +
-    `<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.ground}" stop-opacity="0"/><stop offset=".6" stop-color="${C.ground}" stop-opacity=".55"/><stop offset="1" stop-color="${C.ground}" stop-opacity=".92"/></linearGradient>` +
-    `</defs><rect width="${W}" height="${H}" fill="${C.ground}"/><rect width="${W}" height="${H}" fill="url(#c)" opacity=".7"/><rect width="${W}" height="${H}" fill="url(#f)"/></svg>`,
-);
-const SCANLINES = svgUri(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><pattern id="l" width="3" height="3" patternUnits="userSpaceOnUse"><rect y="2" width="3" height="1" fill="#000" fill-opacity=".22"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#l)"/></svg>`,
-);
-
-export const upper = (text: string) => text.replace(/[‘’]/g, "'").toUpperCase();
 
 const columns = (text: string) => [...text].reduce((sum, ch) => sum + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 2 : 1), 0);
 
 export const fit = (text: string, max: number, width: number) =>
   Math.floor(Math.min(max, width / (Math.max(columns(text), 1) * DISPLAY_ADVANCE)));
 
-export const edge = (size: number) => {
-  const o = size >= 80 ? 4 : 3;
-  return [
-    `${o}px 0 0 ${C.accentEdge}`,
-    `-${o}px 0 0 ${C.accentEdge}`,
-    `0 ${o}px 0 ${C.accentEdge}`,
-    `0 -${o}px 0 ${C.accentEdge}`,
-    `${o * 2}px ${o * 2}px 0 ${C.accent}`,
-  ].join(", ");
-};
 
-export const Frame = ({ children }: { children: React.ReactNode }) => (
-  <div style={{ width: W, height: H, display: "flex", position: "relative", backgroundColor: C.ground }}>
-    <img src={GROUND} width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }} />
+const CARD_INK = "#121212";
+const CARD_MUTED = "#45443f";
+export const RAISED_2 = "#1f2823";
+const TUBE = { left: 18, top: 18, width: W - 36, height: 520 } as const;
+export const IN = 60;
+export const PHOTO = { left: 800, top: 112, size: 340, height: 386 } as const;
+const STRAP = 46;
+const STAGE = 170;
+export const SCREEN_TOP = 18 + (520 - 340) / 2;
+
+const CABINET_SCANLINES = svgUri(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><pattern id="l" width="3" height="3" patternUnits="userSpaceOnUse"><rect y="2" width="3" height="1" fill="#000" fill-opacity=".12"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#l)"/></svg>`,
+);
+const stripesUri = (w: number, h: number) =>
+  svgUri(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><pattern id="s" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="16" fill="#fff" fill-opacity=".05"/></pattern></defs><rect width="${w}" height="${h}" fill="${RAISED_2}"/><rect width="${w}" height="${h}" fill="url(#s)"/></svg>`,
+  );
+
+const Jack = ({ tone, label }: { tone: string; label: string }) => (
+  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5 }}>
+    <div style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: C.casingDeep, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: tone, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: CARD_INK }} />
+      </div>
+    </div>
+    <div style={{ fontFamily: TEXT, fontWeight: 700, fontSize: 13, color: CARD_MUTED }}>{label}</div>
+  </div>
+);
+
+export const Cabinet = ({ logo, children, led = true }: { logo: string; children: React.ReactNode; led?: boolean }) => (
+  <div style={{ width: W, height: H, display: "flex", position: "relative", backgroundColor: C.casing }}>
+    <div style={{ position: "absolute", ...TUBE, display: "flex", backgroundColor: C.ground, borderRadius: 36 }} />
     {children}
-    <img src={SCANLINES} width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }} />
+    <div style={{ position: "absolute", left: IN, right: IN, top: TUBE.top + TUBE.height, bottom: 0, display: "flex", alignItems: "center", gap: 22 }}>
+      <img src={logo} width={34} height={34} />
+      <div style={{ fontFamily: DISPLAY, fontSize: 30, color: CARD_INK }}>StartRecap</div>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 16px", backgroundColor: C.casingDeep, marginLeft: 10 }}>
+        <div style={{ width: 9, height: 9, backgroundColor: led ? C.accent : C.casing }} />
+        <div style={{ fontFamily: TEXT, fontWeight: 700, fontSize: 22, color: CARD_INK }}>startrecap.gg</div>
+      </div>
+      <div style={{ display: "flex", gap: 5, marginLeft: "auto" }}>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <div key={i} style={{ width: 26, height: 6, backgroundColor: C.casingDeep }} />
+        ))}
+      </div>
+      <div style={{ display: "flex", gap: 16, marginLeft: 10 }}>
+        <Jack tone="#f2c318" label="Video" />
+        <Jack tone="#f4f2ec" label="L" />
+        <Jack tone="#d0321c" label="R" />
+      </div>
+    </div>
+    <img src={CABINET_SCANLINES} width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }} />
   </div>
 );
 
-export const Kicker = ({ text }: { text: string }) => (
-  <div style={{ fontFamily: TEXT, fontWeight: 700, fontSize: 22, letterSpacing: 1.5, color: C.osd }}>{upper(text)}</div>
+export const TopLine = ({ kicker }: { kicker: string }) => (
+  <>
+    <div style={{ position: "absolute", left: IN, top: 52, display: "flex", padding: "6px 14px", backgroundColor: C.accent }}>
+      <div style={{ fontFamily: DISPLAY, fontSize: 26, color: C.ground }}>StartRecap</div>
+    </div>
+    <div style={{ position: "absolute", right: IN, top: 58, display: "flex", fontFamily: DISPLAY, fontSize: 26, color: C.ink }}>{kicker}</div>
+  </>
 );
 
-export const Signature = ({ logo }: { logo: string }) => (
-  <div style={{ position: "absolute", left: 64, bottom: 44, display: "flex", alignItems: "center", gap: 14 }}>
-    <img src={logo} width={40} height={40} />
-    <div style={{ fontFamily: DISPLAY, fontSize: 30, color: C.ink }}>StartRecap</div>
-    <div style={{ fontFamily: TEXT, fontWeight: 700, fontSize: 22, color: C.muted, marginLeft: 8 }}>startrecap.gg</div>
-  </div>
-);
-
-const StatBox = ({ label, value, gold }: Stat) => {
-  const px = value.length > 5 ? 7 : 10;
+export const Misconverged = ({ text, size, offset }: { text: string; size: number; offset?: number }) => {
+  const layer = (color: string, dx: number, dy: number) => (
+    <div style={{ position: "absolute", left: dx, top: dy, display: "flex", fontFamily: DISPLAY, fontSize: size, lineHeight: 1, color, whiteSpace: "nowrap" }}>{text}</div>
+  );
+  const o = offset ?? Math.max(3, Math.round(size / 26));
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <div style={{ fontFamily: TEXT, fontWeight: 700, fontSize: 18, letterSpacing: 1.2, color: C.muted }}>
-        {upper(label)}
-      </div>
-      <div
-        style={{
-          display: "flex",
-          padding: "14px 18px 18px",
-          backgroundColor: gold ? C.gold : C.casing,
-          boxShadow: `inset 0 -6px 0 ${gold ? "#c99a12" : C.casingDeep}`,
-        }}
-      >
-        <img src={pixelDataUri(value, C.ground, px)} width={pixelPath(value).width * px} height={PIXEL_ROWS * px} />
-      </div>
+    <div style={{ position: "relative", display: "flex", height: size * 1.05 }}>
+      {layer("#ff2a3c", -o, 0)}
+      {layer("#22d3ff", o, 1)}
+      {layer(C.ink, 0, 0)}
     </div>
   );
 };
 
-const Portrait = ({ slot, caption, avatarUrl, renderUrl }: { slot: string; caption?: string | null; avatarUrl?: string | null; renderUrl?: string | null }) => (
-  <div style={{ position: "absolute", right: 70, top: 58, width: 340, height: 420, display: "flex", transform: "rotate(3deg)" }}>
-    <div
-      style={{
-        width: 340,
-        height: 420,
-        display: "flex",
-        flexDirection: "column",
-        padding: "14px 14px 0",
-        backgroundColor: C.casing,
-        boxShadow: `inset 0 -6px 0 ${C.casingDeep}, 12px 12px 0 ${C.accent}`,
-      }}
-    >
-      <div style={{ width: 312, height: 340, display: "flex", backgroundColor: C.raised, overflow: "hidden" }}>
-        {avatarUrl ? <img src={avatarUrl} width={312} height={340} style={{ objectFit: "cover" }} /> : null}
-      </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 12, height: 60 }}>
-        <div style={{ fontFamily: DISPLAY, fontSize: 24, color: C.accent }}>{slot}</div>
-        {caption ? (
-          <div style={{ fontFamily: TEXT, fontWeight: 700, fontSize: 22, color: C.ground, overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis", maxWidth: 260 }}>
-            {caption}
-          </div>
-        ) : null}
-      </div>
-    </div>
-    {renderUrl ? (
-      <img src={renderUrl} width={260} height={260} style={{ position: "absolute", left: -175, bottom: 96, objectFit: "contain" }} />
+export const LowerThird = ({ tab, children, width }: { tab: string; children?: React.ReactNode; width: number }) => (
+  <div style={{ display: "flex", width, height: STRAP }}>
+    <div style={{ display: "flex", alignItems: "center", padding: "0 14px", backgroundColor: C.accent, fontFamily: DISPLAY, fontSize: 26, color: C.ground }}>{tab}</div>
+    {children ? (
+      <div style={{ flex: 1, display: "flex", alignItems: "center", padding: "0 14px", backgroundColor: C.ink, overflow: "hidden" }}>{children}</div>
     ) : null}
   </div>
 );
 
+export const bandText = (text: string, size = 22) => (
+  <div style={{ fontFamily: TEXT, fontWeight: 700, fontSize: size, color: C.ground, overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis" }}>{text}</div>
+);
+
+const SiteStat = ({ label, value }: Stat) => (
+  <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+    <div style={{ fontFamily: TEXT, fontWeight: 700, fontSize: 20, color: C.muted }}>{label}</div>
+    <img src={pixelDataUri(value, C.accent, 7)} width={pixelPath(value).width * 7} height={PIXEL_ROWS * 7} />
+  </div>
+);
+
 function Profile({ logo, ...card }: Extract<CardContent, { layout: "profile" }> & { logo: string }) {
-  const name = upper(card.name);
-  const size = fit(name, 150, card.renderUrl ? 530 : 620);
+  const size = fit(card.name, card.prefix ? 112 : 128, 690);
+  const panelTop = 404;
   return (
-    <Frame>
-      <div style={{ position: "absolute", left: 64, top: 56, width: 660, display: "flex", flexDirection: "column", gap: 26 }}>
-        <Kicker text={card.kicker} />
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 14 }}>
-          {card.prefix ? (
-            <div style={{ display: "flex", padding: "6px 12px", backgroundColor: C.casing, fontFamily: DISPLAY, fontSize: 24, color: C.ground }}>
-              {upper(card.prefix)}
-            </div>
-          ) : null}
-          <div style={{ fontFamily: DISPLAY, fontSize: size, lineHeight: 1.05, color: C.ink, textShadow: edge(size), whiteSpace: "nowrap" }}>
-            {name}
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: 28, marginTop: 10 }}>
-          {card.stats.map((stat) => (
-            <StatBox key={stat.label} {...stat} />
-          ))}
-        </div>
+    <Cabinet logo={logo}>
+      <TopLine kicker={card.kicker} />
+      <div style={{ position: "absolute", left: IN, top: 118, width: 700, display: "flex", flexDirection: "column", gap: 10 }}>
+        {card.prefix ? <div style={{ fontFamily: DISPLAY, fontSize: 26, color: C.muted }}>{card.prefix}</div> : null}
+        <Misconverged text={card.name} size={size} />
       </div>
-      <Portrait slot={card.slot} caption={card.caption} avatarUrl={card.avatarUrl} renderUrl={card.renderUrl} />
-      <Signature logo={logo} />
-    </Frame>
+      <div style={{ position: "absolute", left: IN, top: 290, display: "flex", gap: 48 }}>
+        {card.stats.map((stat) => (
+          <SiteStat key={stat.label} {...stat} />
+        ))}
+      </div>
+
+      {card.renderUrl ? (
+        <>
+          <div style={{ position: "absolute", left: IN, top: panelTop, width: 690, height: 92, display: "flex", backgroundColor: C.raised }}>
+            <div style={{ position: "absolute", left: 28, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 6 }}>
+              <div style={{ fontFamily: TEXT, fontWeight: 700, fontSize: 16, letterSpacing: 1, color: C.accent }}>MAIN</div>
+              <div style={{ fontFamily: TEXT, fontWeight: 700, fontSize: 34, color: C.ink }}>{card.caption ?? ""}</div>
+            </div>
+            <img src={stripesUri(STAGE, 92)} width={STAGE} height={92} style={{ position: "absolute", right: 0, top: 0 }} />
+          </div>
+          <img src={card.renderUrl} width={170} height={170} style={{ position: "absolute", left: IN + 690 - STAGE / 2 - 85, top: panelTop + 92 - 170 - 12, objectFit: "contain" }} />
+          <div
+            style={{
+              position: "absolute",
+              left: IN + 690 - STAGE + 12,
+              top: panelTop + 92 - 32,
+              width: STAGE - 24,
+              height: 24,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: C.accent,
+              transform: "skewX(-8deg)",
+              fontFamily: TEXT,
+              fontWeight: 700,
+              fontSize: 15,
+              letterSpacing: 1,
+              color: C.ground,
+            }}
+          >
+            {card.slot}
+          </div>
+        </>
+      ) : (
+        <div style={{ position: "absolute", left: IN, top: panelTop + 46, display: "flex" }}>
+          <LowerThird tab={card.slot} width={690}>
+            {bandText(card.caption ?? "")}
+          </LowerThird>
+        </div>
+      )}
+
+      <div style={{ position: "absolute", left: PHOTO.left, top: PHOTO.top, width: PHOTO.size, height: PHOTO.height, display: "flex", backgroundColor: C.raised, overflow: "hidden" }}>
+        {card.avatarUrl ? (
+          <img src={card.avatarUrl} width={PHOTO.size} height={PHOTO.height} style={{ objectFit: "cover" }} />
+        ) : (
+          <div style={{ width: PHOTO.size, height: PHOTO.height, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 200, color: C.ink }}>
+            {[...card.name.trim()][0]?.toUpperCase() ?? "?"}
+          </div>
+        )}
+      </div>
+    </Cabinet>
   );
 }
 
-export const VideoFrame = ({ children, size, progress }: { children: React.ReactNode; size: number; progress: number }) => (
-  <div style={{ width: size, height: size, display: "flex", position: "relative", overflow: "hidden" }}>
-    {children}
-    <div
-      style={{
-        position: "absolute",
-        left: 0,
-        right: 0,
-        bottom: 0,
-        height: 44,
-        display: "flex",
-        alignItems: "center",
-        gap: 12,
-        padding: "0 14px",
-        backgroundColor: "rgba(11, 15, 13, 0.72)",
-      }}
-    >
-      <img src={svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="14" height="16"><path d="M0 0L14 8L0 16Z" fill="${C.ink}"/></svg>`)} width={14} height={16} />
-      <div style={{ flex: 1, height: 5, display: "flex", backgroundColor: "rgba(233, 241, 234, 0.25)" }}>
-        <div style={{ width: `${progress}%`, height: 5, backgroundColor: C.accent }} />
-      </div>
-    </div>
-  </div>
-);
-
-export const SHADOW = `10px 10px 0 rgba(0, 0, 0, 0.5)`;
-
 export const SCREEN = 236;
-export const GAP = 22;
-const COLUMNS = [
-  { left: 30, top: 40, screens: [0, 1] },
-  { left: 30 + SCREEN + GAP, top: -132, screens: [2, 3, 4] },
-];
-
-const Wall = ({ screens }: { screens: React.ReactNode[] }) => (
-  <div style={{ position: "absolute", left: 660, top: 0, width: 540, height: H, display: "flex", overflow: "hidden" }}>
-    <div style={{ position: "absolute", left: 0, top: 0, width: 540, height: H, display: "flex", transform: "rotate(-8deg)" }}>
-      {COLUMNS.map((column) =>
-        column.screens.map((screen, i) => (
-          <div
-            key={screen}
-            style={{ position: "absolute", left: column.left, top: column.top + i * (SCREEN + GAP), display: "flex", boxShadow: SHADOW }}
-          >
-            <VideoFrame size={SCREEN} progress={20 + ((i * 17 + column.left) % 50)}>
-              {screens[screen]}
-            </VideoFrame>
-          </div>
-        )),
-      )}
-    </div>
-  </div>
-);
-
 function Poster({ logo, screens, ...card }: Extract<CardContent, { layout: "poster" }> & { logo: string; screens: React.ReactNode[] }) {
-  const title = upper(card.title);
-  const accent = card.accent ? upper(card.accent) : null;
-  const longest = Math.max(...[...title.split("\n"), accent ?? ""].map((line) => line.length));
-  const size = fit("x".repeat(longest), card.games ? 80 : 92, 600);
+  const lines = card.title.split("\n");
+  const longest = Math.max(...[...lines, card.accent ?? ""].map((line) => line.length));
+  const size = fit("x".repeat(longest), card.games ? 76 : 88, 640);
+  const scale = PHOTO.size / SCREEN;
   return (
-    <Frame>
-      <div style={{ position: "absolute", left: 64, top: 56, width: 620, display: "flex", flexDirection: "column", gap: card.games ? 22 : 26 }}>
-        <Kicker text={card.kicker} />
-        <div style={{ display: "flex", flexDirection: "column", fontFamily: DISPLAY, fontSize: size, lineHeight: 1.08 }}>
-          {title.split("\n").map((line) => (
-            <div key={line} style={{ color: C.ink }}>
+    <Cabinet logo={logo}>
+      <TopLine kicker={card.kicker} />
+      <div style={{ position: "absolute", left: IN, top: 122, width: 690, display: "flex", flexDirection: "column", gap: card.games ? 18 : 24 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          {lines.map((line) => (
+            <div key={line} style={{ display: "flex", fontFamily: DISPLAY, fontSize: size, lineHeight: 1.05, color: C.ink }}>
               {line}
             </div>
           ))}
-          {accent ? <div style={{ color: C.ink, textShadow: edge(size) }}>{accent}</div> : null}
+          {card.accent ? <Misconverged text={card.accent} size={size} /> : null}
         </div>
         {card.subtitle ? (
-          <div style={{ fontFamily: TEXT, fontWeight: 400, fontSize: card.games ? 26 : 28, lineHeight: 1.35, color: C.muted, maxWidth: 580 }}>
-            {card.subtitle}
-          </div>
+          <div style={{ fontFamily: TEXT, fontWeight: 400, fontSize: card.games ? 24 : 27, lineHeight: 1.35, color: C.muted, maxWidth: 640 }}>{card.subtitle}</div>
         ) : null}
         {card.games ? (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, maxWidth: 600, marginTop: 4 }}>
-            {card.games.map((game) => (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, maxWidth: 680 }}>
+            {card.games.map((game, i) => (
               <div
                 key={game}
                 style={{
                   display: "flex",
-                  padding: "7px 12px 11px",
-                  backgroundColor: C.casing,
-                  boxShadow: `inset 0 -5px 0 ${C.casingDeep}`,
-                  fontFamily: DISPLAY,
-                  fontSize: 22,
-                  color: C.ground,
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "8px 14px",
+                  backgroundColor: i === 0 ? C.ink : RAISED_2,
+                  fontFamily: TEXT,
+                  fontWeight: 700,
+                  fontSize: 19,
+                  color: i === 0 ? C.ground : C.muted,
                 }}
               >
-                {upper(game)}
+                <div style={{ width: 8, height: 8, backgroundColor: i === 0 ? C.accent : C.muted }} />
+                {game}
               </div>
             ))}
           </div>
         ) : null}
       </div>
-      <Wall screens={screens} />
-      <Signature logo={logo} />
-    </Frame>
+      <div style={{ position: "absolute", left: PHOTO.left, top: SCREEN_TOP, width: PHOTO.size, height: PHOTO.size, display: "flex", overflow: "hidden", backgroundColor: C.raised }}>
+        <div style={{ display: "flex", width: SCREEN, height: SCREEN, transform: `scale(${scale})`, transformOrigin: "0 0" }}>{screens[0]}</div>
+      </div>
+    </Cabinet>
   );
 }
 
