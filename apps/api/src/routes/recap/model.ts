@@ -49,6 +49,7 @@ const characterImageFields = {
 const beatenCharacterFields = {
   characterName: t.Nullable(t.String()),
   stockIconUrl: t.Nullable(t.String()),
+  renderUrl: t.Nullable(t.String()),
 }
 
 export const playerRecapResponseSchema = t.Object({
@@ -210,6 +211,9 @@ export const playerSummaryResponseSchema = t.Object({
   totalTournaments: t.Number(),
   totalSets: t.Number(),
   mainCharacter: t.Nullable(t.Object({ characterName: t.String(), renderUrl: t.Nullable(t.String()) })),
+  setsWon: t.Number(),
+  setsLost: t.Number(),
+  ranking: t.Nullable(t.Object({ rank: t.Number(), seriesName: t.String(), title: t.String() })),
 })
 export type PlayerSummaryResponse = UnwrapSchema<typeof playerSummaryResponseSchema>
 
@@ -218,5 +222,7 @@ export const tournamentOrganizerSummaryResponseSchema = t.Object({
   gamerTag: t.String(),
   avatarUrl: t.Nullable(t.String()),
   totalTournaments: t.Number(),
+  totalEvents: t.Number(),
+  gamesRun: t.Number(),
 })
 export type TournamentOrganizerSummaryResponse = UnwrapSchema<typeof tournamentOrganizerSummaryResponseSchema>

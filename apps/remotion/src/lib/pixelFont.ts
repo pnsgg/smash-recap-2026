@@ -34,3 +34,18 @@ export function pixelPath(text: string) {
   }
   return { d, width: Math.max(1, x - 1), height: PIXEL_ROWS };
 }
+
+/** The text as a grid of lit cells, `grid[y][x]`, laid out like `pixelPath` (one blank column between glyphs). */
+export function pixelGrid(text: string): boolean[][] {
+  const { width, height } = pixelPath(text);
+  const grid = Array.from({ length: height }, () => Array.from({ length: width }, () => false));
+  let x = 0;
+  for (const ch of text) {
+    const glyph = G[ch] ?? G[" "]!;
+    glyph.forEach((row, y) => {
+      for (let i = 0; i < row.length; i++) if (row[i] === "#") grid[y]![x + i] = true;
+    });
+    x += glyph[0]!.length + 1;
+  }
+  return grid;
+}

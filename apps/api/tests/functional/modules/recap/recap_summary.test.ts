@@ -5,26 +5,26 @@ import { FakeTournamentOrganizerRecapService } from '#tests/fakes/modules/recap/
 import { FakeCacheClient } from '#tests/fakes/plugins/fake_cache_client'
 
 describe('Recap summaries', () => {
-  test('player summary returns the name, picture, main and headline numbers only', async () => {
+  test('player summary returns the name, picture, main, ranking and headline numbers only', async () => {
     const app = createRecapModule(new FakePlayerRecapService(), undefined, new FakeCacheClient())
 
     const response = await app.handle(new Request('http://localhost/players/541f04fd/summary'))
 
     expect(response.status).toBe(200)
     const body = (await response.json()) as Record<string, unknown>
-    expect(Object.keys(body).sort()).toEqual(['avatarUrl', 'gamerTag', 'id', 'mainCharacter', 'prefix', 'totalSets', 'totalTournaments'])
+    expect(Object.keys(body).sort()).toEqual(['avatarUrl', 'gamerTag', 'id', 'mainCharacter', 'prefix', 'ranking', 'setsLost', 'setsWon', 'totalSets', 'totalTournaments'])
     expect(body).toMatchObject({ id: LICANE_DATA.id, prefix: LICANE_DATA.prefix, gamerTag: LICANE_DATA.gamerTag })
     expect(typeof body.totalSets).toBe('number')
   })
 
-  test('tournament organizer summary returns the name and tournament count', async () => {
+  test('tournament organizer summary returns the name and headline counts', async () => {
     const app = createRecapModule(undefined, new FakeTournamentOrganizerRecapService(), new FakeCacheClient())
 
     const response = await app.handle(new Request('http://localhost/tournament-organizers/541f04fd/summary'))
 
     expect(response.status).toBe(200)
     const body = (await response.json()) as Record<string, unknown>
-    expect(Object.keys(body).sort()).toEqual(['avatarUrl', 'gamerTag', 'id', 'totalTournaments'])
+    expect(Object.keys(body).sort()).toEqual(['avatarUrl', 'gamerTag', 'gamesRun', 'id', 'totalEvents', 'totalTournaments'])
     expect(body.gamerTag).toBe('Licane')
   })
 
