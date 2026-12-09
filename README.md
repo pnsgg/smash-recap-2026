@@ -6,10 +6,28 @@ plays as an animated video in the browser and downloads as one image to post.
 
 Live at [startrecap.gg](https://startrecap.gg).
 
-<p align="center">
-  <img src="docs/images/player-card.png" alt="A player's recap image: name, sets won-lost, clean sweeps, last game won, best upset, best finishes with UltRank tiers and the players beaten, main and next characters, profile picture and ranking" width="440">
-  <img src="docs/images/organizer-card.png" alt="A tournament organizer's recap image: events and games run, top series, biggest tournaments by attendees, games run with their events, profile picture and tournaments run" width="440">
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/startrecap-2026-sparg0.png" alt="Sparg0's Super Smash Bros. Ultimate recap image: profile picture with the main character, name, UltRank, top three characters with their games, best upset, top series, rival, reverse sweeps, best finishes with UltRank tiers, sets won, sets played, tournaments and clean sweeps">
+      <br><sub>Player · Super Smash Bros. Ultimate</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/startrecap-2026-cagt-organizer.png" alt="Cagt's tournament organizer recap image: profile picture, name, top three games with their events, biggest tournaments by attendees, top series by editions, tournaments by month, tournaments run, events and games run">
+      <br><sub>Tournament organizer</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/player-card-tekken8.png" alt="A TEKKEN 8 player's recap image, same layout as the Smash one">
+      <br><sub>Player · TEKKEN 8</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/player-card-sf6.png" alt="A Street Fighter 6 player's recap image, same layout as the Smash one">
+      <br><sub>Player · Street Fighter 6</sub>
+    </td>
+  </tr>
+</table>
 
 Games covered:
 - Super Smash Bros
