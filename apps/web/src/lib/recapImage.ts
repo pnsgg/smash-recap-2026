@@ -1,7 +1,7 @@
 import { renderStillOnWeb } from "@remotion/web-renderer";
 import { CARD } from "@video/stills/card/kit";
-import { OrganizerCard, ORGANIZER_CARD_ID } from "@video/stills/card/OrganizerCard";
-import { PlayerCard, PLAYER_CARD_ID } from "@video/stills/card/PlayerCard";
+import { OrganizerStatsCard, ORGANIZER_STATS_CARD_ID } from "@video/stills/card/OrganizerStatsCard";
+import { PlayerStatsCard, PLAYER_STATS_CARD_ID } from "@video/stills/card/PlayerStatsCard";
 import { DEFAULT_GAME } from "@shared";
 import { RECAP_YEAR } from "../config";
 import type { RecapData } from "../pages/Recap";
@@ -17,12 +17,12 @@ export async function renderRecapImage(input: RecapData, signal?: AbortSignal) {
     input.kind === "player"
       ? await renderStillOnWeb({
           ...options,
-          composition: { id: PLAYER_CARD_ID, component: PlayerCard, ...size, defaultProps: input.recap },
+          composition: { id: PLAYER_STATS_CARD_ID, component: PlayerStatsCard, ...size, defaultProps: input.recap },
           inputProps: { ...input.recap, gameName: input.game.name, year: RECAP_YEAR },
         })
       : await renderStillOnWeb({
           ...options,
-          composition: { id: ORGANIZER_CARD_ID, component: OrganizerCard, ...size, defaultProps: input.recap },
+          composition: { id: ORGANIZER_STATS_CARD_ID, component: OrganizerStatsCard, ...size, defaultProps: input.recap },
           inputProps: { ...input.recap, year: RECAP_YEAR },
         });
   return still.blob({ format: "png" });
