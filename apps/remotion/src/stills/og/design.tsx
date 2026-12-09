@@ -229,14 +229,20 @@ function Profile({ logo, ...card }: Extract<CardContent, { layout: "profile" }> 
 }
 
 export const SCREEN = 236;
+const WALL = { left: 742, pad: 20, tile: 196, gap: 14, columns: [[0, 3], [4, 1, 2]] } as const;
 function Poster({ logo, screens, ...card }: Extract<CardContent, { layout: "poster" }> & { logo: string; screens: React.ReactNode[] }) {
   const lines = card.title.split("\n");
   const longest = Math.max(...[...lines, card.accent ?? ""].map((line) => line.length));
   const size = fit("x".repeat(longest), card.games ? 76 : 88, 640);
-  const scale = PHOTO.size / SCREEN;
+  const scale = WALL.tile / SCREEN;
   return (
     <Cabinet logo={logo}>
-      <TopLine kicker={card.kicker} />
+      <div style={{ position: "absolute", left: IN, top: 52, display: "flex", alignItems: "center", gap: 18 }}>
+        <div style={{ display: "flex", padding: "6px 14px", backgroundColor: C.accent }}>
+          <div style={{ fontFamily: DISPLAY, fontSize: 26, color: C.ground }}>StartRecap</div>
+        </div>
+        <div style={{ display: "flex", fontFamily: DISPLAY, fontSize: 26, color: C.ink }}>{card.kicker}</div>
+      </div>
       <div style={{ position: "absolute", left: IN, top: 122, width: 690, display: "flex", flexDirection: "column", gap: card.games ? 18 : 24 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {lines.map((line) => (
@@ -273,8 +279,38 @@ function Poster({ logo, screens, ...card }: Extract<CardContent, { layout: "post
           </div>
         ) : null}
       </div>
-      <div style={{ position: "absolute", left: PHOTO.left, top: SCREEN_TOP, width: PHOTO.size, height: PHOTO.size, display: "flex", overflow: "hidden", backgroundColor: C.raised }}>
-        <div style={{ display: "flex", width: SCREEN, height: SCREEN, transform: `scale(${scale})`, transformOrigin: "0 0" }}>{screens[0]}</div>
+      <div
+        style={{
+          position: "absolute",
+          left: WALL.left,
+          top: TUBE.top,
+          width: TUBE.left + TUBE.width - WALL.left,
+          height: TUBE.height,
+          display: "flex",
+          overflow: "hidden",
+          borderTopRightRadius: 36,
+          borderBottomRightRadius: 36,
+        }}
+      >
+        {WALL.columns.map((column, c) => (
+          <div
+            key={c}
+            style={{
+              position: "absolute",
+              left: WALL.pad + c * (WALL.tile + WALL.gap),
+              top: (TUBE.height - (column.length * WALL.tile + (column.length - 1) * WALL.gap)) / 2,
+              display: "flex",
+              flexDirection: "column",
+              gap: WALL.gap,
+            }}
+          >
+            {column.map((i) => (
+              <div key={i} style={{ width: WALL.tile, height: WALL.tile, display: "flex", overflow: "hidden", backgroundColor: C.raised }}>
+                <div style={{ display: "flex", width: SCREEN, height: SCREEN, transform: `scale(${scale})`, transformOrigin: "0 0" }}>{screens[i]}</div>
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
     </Cabinet>
   );
