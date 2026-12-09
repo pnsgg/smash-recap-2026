@@ -9,6 +9,7 @@ import { ultrankTier } from '#libs/ultrank/tiers'
 const characterOf = (character: Character | null) => ({
   characterName: character?.name ?? null,
   stockIconUrl: character?.images.stockIconUrl ?? null,
+  renderUrl: character?.images.renderUrl ?? null,
 })
 
 export function presentPlayerRecap(
@@ -161,6 +162,7 @@ export function presentTournamentOrganizerRecap(to: TournamentOrganizer) {
 
 export function presentPlayerSummary(recap: ReturnType<typeof presentPlayerRecap>) {
   const main = recap.mostPlayedCharacters[0]
+  const ranking = recap.rankings[0]
   return {
     id: recap.id,
     prefix: recap.prefix,
@@ -169,6 +171,9 @@ export function presentPlayerSummary(recap: ReturnType<typeof presentPlayerRecap
     totalTournaments: recap.totalTournaments,
     totalSets: recap.totalSets,
     mainCharacter: main ? { characterName: main.characterName, renderUrl: main.renderUrl } : null,
+    setsWon: recap.setRecord.won,
+    setsLost: recap.setRecord.lost,
+    ranking: ranking ? { rank: ranking.rank, seriesName: ranking.seriesName, title: ranking.title } : null,
   }
 }
 
@@ -178,5 +183,7 @@ export function presentTournamentOrganizerSummary(recap: ReturnType<typeof prese
     gamerTag: recap.gamerTag,
     avatarUrl: recap.avatarUrl,
     totalTournaments: recap.totalTournaments,
+    totalEvents: recap.gamesOrganized.reduce((sum, game) => sum + game.count, 0),
+    gamesRun: recap.gamesOrganized.length,
   }
 }

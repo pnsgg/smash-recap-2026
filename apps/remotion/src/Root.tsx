@@ -3,8 +3,8 @@ import "./index.css";
 import { PlayerRecapArcade } from "./compositions/PlayerRecapArcade";
 import { TournamentOrganizerRecapArcade } from "./compositions/TournamentOrganizerRecapArcade";
 import { OgStills } from "./stills/og/OgStills";
-import { OrganizerCardStill } from "./stills/card/OrganizerCard";
-import { PlayerCardStill } from "./stills/card/PlayerCard";
+import { PlayerStatsCardStill } from "./stills/card/PlayerStatsCard";
+import { OrganizerStatsCardStill } from "./stills/card/OrganizerStatsCard";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -13,8 +13,8 @@ export const RemotionRoot: React.FC = () => {
         <PlayerRecapArcade />
         <TournamentOrganizerRecapArcade />
         <Folder name="still-images">
-          <PlayerCardStill />
-          <OrganizerCardStill />
+          <PlayerStatsCardStill />
+          <OrganizerStatsCardStill />
         </Folder>
         <OgStills />
       </Folder>

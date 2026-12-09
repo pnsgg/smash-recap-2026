@@ -1,226 +1,147 @@
 import { Composition, staticFile, useCurrentFrame } from "remotion";
-import {
-  C,
-  DISPLAY,
-  edge,
-  fit,
-  Frame,
-  GAP,
-  H,
-  Kicker,
-  OG_SIZE,
-  SCREEN,
-  SHADOW,
-  Signature,
-  siteCard,
-  TEXT,
-  upper,
-  VideoFrame,
-} from "./design";
-import { SCREENS, ScaledVideo, type Screen } from "./screens";
+import { Cabinet, C, DISPLAY, fit, H, IN, Misconverged, OG_SIZE, PHOTO, RAISED_2, SCREEN, SCREEN_TOP, siteCard, TEXT, TopLine, W } from "./design";
+import { SCREENS, ScaledVideo } from "./screens";
+
 
 const YEAR = 2026;
 const FPS = 30;
 const DURATION = 10 * FPS;
-const SPEED = 0.8;
-const STEP = SCREEN + GAP;
 
-const COLUMNS = [
-  { left: 30, top: 40, direction: -1, screens: [0, 1, 3] },
-  { left: 30 + STEP, top: -132, direction: 1, screens: [2, 4] },
-];
+const POWER_ON = 8;
+const POWER_OFF = 8;
 
-const typed = (text: string, frame: number, start: number, perChar: number) =>
-  text.slice(0, Math.max(0, Math.floor((frame - start) / perChar)));
+const CHANNELS = [{ screen: 0 }, { screen: 1 }, { screen: 3 }, { screen: 2 }, { screen: 4 }] as const;
+const CHANNEL_FRAMES = DURATION / CHANNELS.length;
+const ZAP = 4;
 
-const PlayingVideo: React.FC<{ screen: Screen; size: number }> = ({
-  screen,
-  size,
-}) => <ScaledVideo screen={screen} size={size} />;
+const typed = (text: string, frame: number, start: number, perChar: number) => text.slice(0, Math.max(0, Math.floor((frame - start) / perChar)));
 
-const Column: React.FC<{ column: (typeof COLUMNS)[number]; frame: number }> = ({
-  column,
-  frame,
-}) => {
-  const length = column.screens.length * STEP;
-  const shift =
-    (((column.direction * SPEED * frame) % length) + length) % length;
-  const items = [];
-  for (let k = -column.screens.length; k < column.screens.length * 3; k++) {
-    const y = column.top + k * STEP + shift - length;
-    if (y < -STEP * 2 || y > H + STEP) continue;
-    const screen =
-      SCREENS[
-        column.screens[
-          ((k % column.screens.length) + column.screens.length) %
-            column.screens.length
-        ]!
-      ]!;
-    items.push(
-      <div
-        key={k}
-        style={{
-          position: "absolute",
-          left: column.left,
-          top: y,
-          display: "flex",
-          boxShadow: SHADOW,
-        }}
-      >
-        <VideoFrame
-          size={SCREEN}
-          progress={Math.min(
-            100,
-            20 + ((k * 17 + column.left) % 50) + frame / 6,
-          )}
-        >
-          <PlayingVideo screen={screen} size={SCREEN} />
-        </VideoFrame>
-      </div>,
-    );
-  }
-  return <>{items}</>;
-};
-
-const Wall: React.FC<{ frame: number }> = ({ frame }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: 660,
-      top: 0,
-      width: 540,
-      height: H,
-      display: "flex",
-      overflow: "hidden",
-    }}
-  >
-    <div
-      style={{
-        position: "absolute",
-        left: 0,
-        top: 0,
-        width: 540,
-        height: H,
-        transform: "rotate(-8deg)",
-      }}
-    >
-      {COLUMNS.map((column) => (
-        <Column key={column.left} column={column} frame={frame} />
-      ))}
-    </div>
-  </div>
+const Snow: React.FC<{ frame: number; size: number }> = ({ frame, size }) => (
+  <svg width={size} height={size} style={{ position: "absolute", left: 0, top: 0 }}>
+    <filter id={`snow-${frame}`}>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="1" seed={frame} />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width={size} height={size} filter={`url(#snow-${frame})`} />
+  </svg>
 );
+
+const Power: React.FC<{ frame: number }> = ({ frame }) => {
+  const tube = { left: 18, top: 18, width: W - 36, height: 520 };
+  const on = Math.min(1, frame / POWER_ON);
+  const off = Math.min(1, (DURATION - frame) / POWER_OFF);
+  const open = Math.min(on, off);
+  if (open >= 1) return null;
+  const steps = [0.004, 0.02, 0.08, 0.2, 0.4, 0.65, 0.85, 1];
+  const slot = steps[Math.min(steps.length - 1, Math.floor(open * (steps.length - 1)))]!;
+  const gap = (tube.height * slot) / 2;
+  const mid = tube.top + tube.height / 2;
+  return (
+    <>
+      <div style={{ position: "absolute", left: tube.left, top: tube.top, width: tube.width, height: mid - gap - tube.top, backgroundColor: C.ground, borderRadius: "36px 36px 0 0" }} />
+      <div style={{ position: "absolute", left: tube.left, top: mid + gap, width: tube.width, height: tube.top + tube.height - mid - gap, backgroundColor: C.ground, borderRadius: "0 0 36px 36px" }} />
+      {slot < 0.1 ? <div style={{ position: "absolute", left: tube.left + 40, width: tube.width - 80, top: mid - 2, height: 4, backgroundColor: C.ink }} /> : null}
+    </>
+  );
+};
 
 const OgSiteVideoComponent: React.FC = () => {
   const frame = useCurrentFrame();
   const card = siteCard(YEAR);
   if (card.layout !== "poster") return null;
-  const title = upper(card.title);
-  const accent = upper(card.accent ?? "");
-  const size = fit("x".repeat(Math.max(title.length, accent.length)), 80, 600);
-  const wipe = Math.min(1, Math.max(0, Math.floor((frame - 38) / 2) / 6));
-  const subtitle = frame < 54 ? 0 : frame < 57 ? 0.4 : frame < 60 ? 0.7 : 1;
-  const signatureOn = frame >= 96 && !(frame >= 99 && frame < 101);
+  const lines = card.title.split("\n");
+  const accent = card.accent ?? "";
+  const size = fit("x".repeat(Math.max(...lines.map((l) => l.length), accent.length)), 76, 640);
+
+  const accentOn = frame >= 40;
+  const converge = [26, 18, 12, 8, 5, 3];
+  const offset = converge[Math.min(converge.length - 1, Math.floor(Math.max(0, frame - 40) / 2))]!;
+  const drift = frame >= 190 && frame < 196 ? [8, -6, 4][Math.floor((frame - 190) / 2)]! : offset;
+
+  const raster = Math.min(1, Math.max(0, Math.floor((frame - 58) / 2) / 5));
+
+  const channel = Math.min(CHANNELS.length - 1, Math.floor(frame / CHANNEL_FRAMES));
+  const inChannel = frame - channel * CHANNEL_FRAMES;
+  const zapping = channel > 0 && inChannel < ZAP;
+  const live = CHANNELS[channel]!;
+  const scale = PHOTO.size / SCREEN;
+
+  const led = frame < 96 || Math.floor((frame - 96) / 15) % 2 === 0;
 
   return (
-    <Frame>
-      <div
-        style={{
-          position: "absolute",
-          left: 64,
-          top: 56,
-          width: 620,
-          display: "flex",
-          flexDirection: "column",
-          gap: 22,
-        }}
-      >
-        <div style={{ height: 27, display: "flex" }}>
-          <Kicker text={typed(card.kicker, frame, 4, 0.8)} />
-        </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            fontFamily: DISPLAY,
-            fontSize: size,
-            lineHeight: 1.08,
-          }}
-        >
-          <div style={{ color: C.ink, minHeight: size * 1.08 }}>
-            {typed(title, frame, 16, 2)}
+    <Cabinet logo={staticFile("favicon.svg")} led={led}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, display: "flex", opacity: frame >= 4 ? 1 : 0 }}>
+        <TopLine kicker={typed(card.kicker, frame, 6, 0.8)} />
+      </div>
+      <div style={{ position: "absolute", left: IN, top: 122, width: 690, display: "flex", flexDirection: "column", gap: 18 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          {lines.map((line, i) => (
+            <div key={line} style={{ display: "flex", fontFamily: DISPLAY, fontSize: size, lineHeight: 1.05, color: C.ink, minHeight: size * 1.05 }}>
+              {typed(line, frame, 16 + i * 20, 2)}
+            </div>
+          ))}
+          <div style={{ display: "flex", minHeight: size * 1.05, opacity: accentOn ? 1 : 0 }}>
+            <Misconverged text={accent} size={size} offset={drift} />
           </div>
+        </div>
+        {card.subtitle ? (
           <div
             style={{
-              color: C.ink,
-              textShadow: edge(size),
-              clipPath: `inset(-20px ${(1 - wipe) * 100}% -20px -20px)`,
+              fontFamily: TEXT,
+              fontWeight: 400,
+              fontSize: 24,
+              lineHeight: 1.35,
+              color: C.muted,
+              maxWidth: 640,
+              clipPath: `inset(0 0 ${(1 - raster) * 100}% 0)`,
             }}
           >
-            {accent}
+            {card.subtitle}
           </div>
-        </div>
-        <div
-          style={{
-            fontFamily: TEXT,
-            fontWeight: 400,
-            fontSize: 26,
-            lineHeight: 1.35,
-            color: C.muted,
-            maxWidth: 580,
-            opacity: subtitle,
-          }}
-        >
-          {card.subtitle}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 12,
-            maxWidth: 600,
-            marginTop: 4,
-          }}
-        >
+        ) : null}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, maxWidth: 680 }}>
           {(card.games ?? []).map((game, i) => {
-            const at = 68 + i * 6;
-            const lit = frame >= at;
-            const flash = frame >= at && frame < at + 2;
+            const at = 72 + i * 6;
+            const active = frame < 110 ? i === 0 : Math.floor((frame - 110) / 30) % (card.games ?? []).length === i;
             return (
               <div
                 key={game}
                 style={{
                   display: "flex",
-                  padding: "7px 12px 11px",
-                  backgroundColor: flash ? C.ink : C.casing,
-                  boxShadow: `inset 0 -5px 0 ${C.casingDeep}`,
-                  fontFamily: DISPLAY,
-                  fontSize: 22,
-                  color: C.ground,
-                  opacity: lit ? 1 : 0,
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "8px 14px",
+                  backgroundColor: active ? C.ink : RAISED_2,
+                  fontFamily: TEXT,
+                  fontWeight: 700,
+                  fontSize: 19,
+                  color: active ? C.ground : C.muted,
+                  opacity: frame >= at ? 1 : 0,
                 }}
               >
-                {upper(game)}
+                <div style={{ width: 8, height: 8, backgroundColor: active ? C.accent : C.muted }} />
+                {game}
               </div>
             );
           })}
         </div>
       </div>
-      <Wall frame={frame} />
-      <div style={{ opacity: signatureOn ? 1 : 0 }}>
-        <Signature logo={staticFile("favicon.svg")} />
+
+      <div style={{ position: "absolute", left: PHOTO.left, top: SCREEN_TOP, width: PHOTO.size, height: PHOTO.size, overflow: "hidden", backgroundColor: C.raised }}>
+        {zapping ? (
+          <Snow frame={frame} size={PHOTO.size} />
+        ) : (
+          <div style={{ position: "absolute", left: 0, top: 0, width: SCREEN, height: SCREEN, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
+            <ScaledVideo screen={SCREENS[live.screen]!} size={SCREEN} />
+          </div>
+        )}
       </div>
-    </Frame>
+
+      <Power frame={frame} />
+    </Cabinet>
   );
 };
 
 export const OgSiteVideo: React.FC = () => (
-  <Composition
-    id="OgSiteVideo"
-    component={OgSiteVideoComponent}
-    width={OG_SIZE.width}
-    height={OG_SIZE.height}
-    fps={FPS}
-    durationInFrames={DURATION}
-  />
+  <Composition id="OgSiteVideo" component={OgSiteVideoComponent} width={OG_SIZE.width} height={OG_SIZE.height} fps={FPS} durationInFrames={DURATION} />
 );

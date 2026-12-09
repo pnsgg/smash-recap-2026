@@ -81,25 +81,29 @@ export const licanePlayerRecap: PlayerRecapProps = {
           name: "Rhubarbe",
           seed: 3,
           characterName: "Snake",
-          stockIconUrl: "https://images.start.gg/images/character/1331/image-3b5e98b24889837ae8e28b2a7eebe4f4.png"
+          stockIconUrl: "https://images.start.gg/images/character/1331/image-3b5e98b24889837ae8e28b2a7eebe4f4.png",
+          renderUrl: "https://images.start.gg/images/character/1331/image-91ae1a4e90032de4c13433438821ef38.png",
         },
         {
           name: "Duo | Tac",
           seed: 6,
           characterName: "R.O.B.",
-          stockIconUrl: "https://images.start.gg/images/character/1323/image-ff45bd739bb70c5b557247b071757f9c.png"
+          stockIconUrl: "https://images.start.gg/images/character/1323/image-ff45bd739bb70c5b557247b071757f9c.png",
+          renderUrl: "https://images.start.gg/images/character/1323/image-bebbc266a5ec554d0b68f193da72898a.png",
         },
         {
           name: "SSL | | Fybusss",
           seed: 7,
           characterName: "Mii Brawler",
-          stockIconUrl: "https://images.start.gg/images/character/1311/image-f6cd7a894956ae95c15c11cc9bfdbb98.png"
+          stockIconUrl: "https://images.start.gg/images/character/1311/image-f6cd7a894956ae95c15c11cc9bfdbb98.png",
+          renderUrl: "https://images.start.gg/images/character/1311/image-cb3c8d3c74fab10e3dec6ae61bf41ced.png",
         },
         {
           name: "cbm",
           seed: 22,
           characterName: "Pit",
-          stockIconUrl: "https://images.start.gg/images/character/1320/image-f40b11b0016d86d7e48ab258c021422d.png"
+          stockIconUrl: "https://images.start.gg/images/character/1320/image-f40b11b0016d86d7e48ab258c021422d.png",
+          renderUrl: "https://images.start.gg/images/character/1320/image-12b542d3fb0cb0186de555cc857a95e0.png",
         }
       ]
     },
@@ -116,25 +120,29 @@ export const licanePlayerRecap: PlayerRecapProps = {
           name: "Cyrano du nord",
           seed: 4,
           characterName: "Piranha Plant",
-          stockIconUrl: "https://images.start.gg/images/character/1441/image-b9aa4a03697eab36005ba72baa526be6.png"
+          stockIconUrl: "https://images.start.gg/images/character/1441/image-b9aa4a03697eab36005ba72baa526be6.png",
+          renderUrl: "https://images.start.gg/images/character/1441/image-71cc30a8413b327d89220dbb29f489e3.png",
         },
         {
           name: "CNM | Nev",
           seed: 6,
           characterName: "Mii Swordfighter",
-          stockIconUrl: "https://images.start.gg/images/character/1414/image-8635c2934d2844518790c528b215991c.png"
+          stockIconUrl: "https://images.start.gg/images/character/1414/image-8635c2934d2844518790c528b215991c.png",
+          renderUrl: "https://images.start.gg/images/character/1414/image-71f0b92dd4ee9ac0d22088fbcabaf21f.png",
         },
         {
           name: "ARK | AVM | Cyrano du sud",
           seed: 8,
           characterName: "Dark Pit",
-          stockIconUrl: "https://images.start.gg/images/character/1278/image-9cacbc80e4af52b90a83e4f2ab7e60d8.png"
+          stockIconUrl: "https://images.start.gg/images/character/1278/image-9cacbc80e4af52b90a83e4f2ab7e60d8.png",
+          renderUrl: "https://images.start.gg/images/character/1278/image-6445671546b37ff8f85ec551287b90d9.png",
         },
         {
           name: "TLS - PINGU | Cyrano du Web",
           seed: 10,
           characterName: "Steve",
-          stockIconUrl: "https://images.start.gg/images/character/1766/image-e10b45277133ff1b0d7d8abbde48562a-optimized.png?ehk=M5lSP14k1HSuIDtehmaoGTy%2Ba3ANW263SohOHLLSMoI%3D&ehkOptimized=O9962O3g9%2BiCXCb9EWtgR0kRlxf87%2BTrT2gl%2B5q0TRw%3D"
+          stockIconUrl: "https://images.start.gg/images/character/1766/image-e10b45277133ff1b0d7d8abbde48562a-optimized.png?ehk=M5lSP14k1HSuIDtehmaoGTy%2Ba3ANW263SohOHLLSMoI%3D&ehkOptimized=O9962O3g9%2BiCXCb9EWtgR0kRlxf87%2BTrT2gl%2B5q0TRw%3D",
+          renderUrl: "https://images.start.gg/images/character/1766/image-ede4cd37a910141a8dce27fd5f41af58.png?ehk=2MDAeFp%2FXdzSIeD9qDU5%2F3q5tRGIHc28JOswM%2BoaK2A%3D&ehkOptimized=laKgzCV%2BqWe8Qwcxm4l7ib96b8b3ewbyI4WX%2BSK8KwA%3D",
         }
       ]
     },
@@ -151,19 +159,22 @@ export const licanePlayerRecap: PlayerRecapProps = {
           name: "[LUNA] | Joj",
           seed: 1,
           characterName: "Cloud",
-          stockIconUrl: "https://images.start.gg/images/character/1275/image-354129bab0aa613d617cbb3ff095a70a.png"
+          stockIconUrl: "https://images.start.gg/images/character/1275/image-354129bab0aa613d617cbb3ff095a70a.png",
+          renderUrl: "https://images.start.gg/images/character/1275/image-efa64e9456aa10682a7f81d7b74bc99b.png",
         },
         {
           name: "FP | AnakinLVM",
           seed: 3,
           characterName: "Wario",
-          stockIconUrl: "https://images.start.gg/images/character/1335/image-914d0e656e6af3459e82cebb0fe9b478.png"
+          stockIconUrl: "https://images.start.gg/images/character/1335/image-914d0e656e6af3459e82cebb0fe9b478.png",
+          renderUrl: "https://images.start.gg/images/character/1335/image-8a84094c9dc9924aaa12bcb256a8e1dc.png",
         },
         {
           name: "Whisper",
           seed: 7,
           characterName: "Hero",
-          stockIconUrl: "https://images.start.gg/images/character/1526/image-02bc44c2a40238cd0b7b1847d3a257a7.png"
+          stockIconUrl: "https://images.start.gg/images/character/1526/image-02bc44c2a40238cd0b7b1847d3a257a7.png",
+          renderUrl: "https://images.start.gg/images/character/1526/image-d89d5b73058a7ca57f0c0e214fdcb82b.png",
         }
       ]
     },
@@ -180,19 +191,22 @@ export const licanePlayerRecap: PlayerRecapProps = {
           name: "PotiChat",
           seed: 2,
           characterName: "Diddy Kong",
-          stockIconUrl: "https://images.start.gg/images/character/1279/image-38d006b1878b11418aecbe9770facf62.png"
+          stockIconUrl: "https://images.start.gg/images/character/1279/image-38d006b1878b11418aecbe9770facf62.png",
+          renderUrl: "https://images.start.gg/images/character/1279/image-e9d92d3ca38957c8b536bc530af6d56b.png",
         },
         {
           name: "RouxChov",
           seed: 4,
           characterName: "Sora",
-          stockIconUrl: "https://images.start.gg/images/character/1897/image-7b99fccff2359d92031492bdd6bc25ce-optimized.png?ehk=uGdRHSEGYKo4YF0AJ6Vzoc9owR4xdWGuREHoP9d59RQ%3D&ehkOptimized=O39ql54rbZBp55eKGOeYnRQL9s9FLHqsOUiKoyaRrkg%3D"
+          stockIconUrl: "https://images.start.gg/images/character/1897/image-7b99fccff2359d92031492bdd6bc25ce-optimized.png?ehk=uGdRHSEGYKo4YF0AJ6Vzoc9owR4xdWGuREHoP9d59RQ%3D&ehkOptimized=O39ql54rbZBp55eKGOeYnRQL9s9FLHqsOUiKoyaRrkg%3D",
+          renderUrl: "https://images.start.gg/images/character/1897/image-49660813e238ff96670485daf73e1366.png?ehk=q8LvkcZrf70uECGU8bfAFqMsgnwpxGIWU8AFWVBt2Pg%3D&ehkOptimized=BP3MAyXXCxxCMoAipiA62BJFTZWhD3GWLw3UnpzYhlg%3D",
         },
         {
           name: "Gaston",
           seed: 9,
           characterName: "Greninja",
-          stockIconUrl: "https://images.start.gg/images/character/1289/image-cc620acf7dd40071f90d624a11d1cd3d.png"
+          stockIconUrl: "https://images.start.gg/images/character/1289/image-cc620acf7dd40071f90d624a11d1cd3d.png",
+          renderUrl: "https://images.start.gg/images/character/1289/image-05716c197777a99f6b8af81de2ae4d60.png",
         }
       ]
     },
@@ -209,19 +223,22 @@ export const licanePlayerRecap: PlayerRecapProps = {
           name: "Dapoce",
           seed: 7,
           characterName: null,
-          stockIconUrl: null
+          stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "LeTweeks",
           seed: 15,
           characterName: "Palutena",
-          stockIconUrl: "https://images.start.gg/images/character/1316/image-3fab6611ff1cb12578ef5bed59c42ec3.png"
+          stockIconUrl: "https://images.start.gg/images/character/1316/image-3fab6611ff1cb12578ef5bed59c42ec3.png",
+          renderUrl: "https://images.start.gg/images/character/1316/image-192812cef102b351209b97c7214e40a7.png",
         },
         {
           name: "BxH | Vasochak",
           seed: 23,
           characterName: "Jigglypuff",
-          stockIconUrl: "https://images.start.gg/images/character/1293/image-327deaa1e363b2012a55ea31362ff4e1.png"
+          stockIconUrl: "https://images.start.gg/images/character/1293/image-327deaa1e363b2012a55ea31362ff4e1.png",
+          renderUrl: "https://images.start.gg/images/character/1293/image-9b3e4e818657221eb6206f30cde679ef.png",
         }
       ]
     }
@@ -231,61 +248,71 @@ export const licanePlayerRecap: PlayerRecapProps = {
       name: "lucali",
       count: 6,
       characterName: "King K. Rool",
-      stockIconUrl: "https://images.start.gg/images/character/1407/image-649a64550b8848a082dbf9b8d6e545d1.png"
+      stockIconUrl: "https://images.start.gg/images/character/1407/image-649a64550b8848a082dbf9b8d6e545d1.png",
+      renderUrl: "https://images.start.gg/images/character/1407/image-c8adee7aaf47b788e22ad79842aba06c.png",
     },
     {
       name: "LTH | Ketro",
       count: 5,
       characterName: "Zelda",
-      stockIconUrl: "https://images.start.gg/images/character/1340/image-69a5cd75f8fce5c015f5d707ba2cceb1.png"
+      stockIconUrl: "https://images.start.gg/images/character/1340/image-69a5cd75f8fce5c015f5d707ba2cceb1.png",
+      renderUrl: "https://images.start.gg/images/character/1340/image-72f6ea9f9292fbef7d65b560c1c78030.png",
     },
     {
       name: "MSU | EVIL",
       count: 5,
       characterName: "Inkling",
-      stockIconUrl: "https://images.start.gg/images/character/1292/image-af172ef6e2da4bb33409821b91610472.png"
+      stockIconUrl: "https://images.start.gg/images/character/1292/image-af172ef6e2da4bb33409821b91610472.png",
+      renderUrl: "https://images.start.gg/images/character/1292/image-8eeecd56d9d27465f76932c4d556db0a.png",
     },
     {
       name: "Nathy",
       count: 5,
       characterName: "Lucas",
-      stockIconUrl: "https://images.start.gg/images/character/1299/image-6e84ea41fe27f12d2419ec2eaf164c09.png"
+      stockIconUrl: "https://images.start.gg/images/character/1299/image-6e84ea41fe27f12d2419ec2eaf164c09.png",
+      renderUrl: "https://images.start.gg/images/character/1299/image-9388015177b3c30b75247cb133735d63.png",
     },
     {
       name: "Holm-heuSS",
       count: 4,
       characterName: "Mii Brawler",
-      stockIconUrl: "https://images.start.gg/images/character/1311/image-f6cd7a894956ae95c15c11cc9bfdbb98.png"
+      stockIconUrl: "https://images.start.gg/images/character/1311/image-f6cd7a894956ae95c15c11cc9bfdbb98.png",
+      renderUrl: "https://images.start.gg/images/character/1311/image-cb3c8d3c74fab10e3dec6ae61bf41ced.png",
     },
     {
       name: "LT | D2S | TZ | Bill Wick",
       count: 3,
       characterName: "Ness",
-      stockIconUrl: "https://images.start.gg/images/character/1313/image-3870ed5a1c84b3979055a5c5014eb3cb.png"
+      stockIconUrl: "https://images.start.gg/images/character/1313/image-3870ed5a1c84b3979055a5c5014eb3cb.png",
+      renderUrl: "https://images.start.gg/images/character/1313/image-87fd8b4664526806a1fe7b5a7c11d04d.png",
     },
     {
       name: "PotiChat",
       count: 3,
       characterName: "Diddy Kong",
-      stockIconUrl: "https://images.start.gg/images/character/1279/image-38d006b1878b11418aecbe9770facf62.png"
+      stockIconUrl: "https://images.start.gg/images/character/1279/image-38d006b1878b11418aecbe9770facf62.png",
+      renderUrl: "https://images.start.gg/images/character/1279/image-e9d92d3ca38957c8b536bc530af6d56b.png",
     },
     {
       name: "TLS - PINGU | Seidokan UwU",
       count: 3,
       characterName: "Steve",
-      stockIconUrl: "https://images.start.gg/images/character/1766/image-e10b45277133ff1b0d7d8abbde48562a-optimized.png?ehk=M5lSP14k1HSuIDtehmaoGTy%2Ba3ANW263SohOHLLSMoI%3D&ehkOptimized=O9962O3g9%2BiCXCb9EWtgR0kRlxf87%2BTrT2gl%2B5q0TRw%3D"
+      stockIconUrl: "https://images.start.gg/images/character/1766/image-e10b45277133ff1b0d7d8abbde48562a-optimized.png?ehk=M5lSP14k1HSuIDtehmaoGTy%2Ba3ANW263SohOHLLSMoI%3D&ehkOptimized=O9962O3g9%2BiCXCb9EWtgR0kRlxf87%2BTrT2gl%2B5q0TRw%3D",
+      renderUrl: "https://images.start.gg/images/character/1766/image-ede4cd37a910141a8dce27fd5f41af58.png?ehk=2MDAeFp%2FXdzSIeD9qDU5%2F3q5tRGIHc28JOswM%2BoaK2A%3D&ehkOptimized=laKgzCV%2BqWe8Qwcxm4l7ib96b8b3ewbyI4WX%2BSK8KwA%3D",
     },
     {
       name: "[ LD/XIII ] | Conix13",
       count: 2,
       characterName: "Zelda",
-      stockIconUrl: "https://images.start.gg/images/character/1340/image-69a5cd75f8fce5c015f5d707ba2cceb1.png"
+      stockIconUrl: "https://images.start.gg/images/character/1340/image-69a5cd75f8fce5c015f5d707ba2cceb1.png",
+      renderUrl: "https://images.start.gg/images/character/1340/image-72f6ea9f9292fbef7d65b560c1c78030.png",
     },
     {
       name: "[LUNA] | Joj",
       count: 2,
       characterName: "Cloud",
-      stockIconUrl: "https://images.start.gg/images/character/1275/image-354129bab0aa613d617cbb3ff095a70a.png"
+      stockIconUrl: "https://images.start.gg/images/character/1275/image-354129bab0aa613d617cbb3ff095a70a.png",
+      renderUrl: "https://images.start.gg/images/character/1275/image-efa64e9456aa10682a7f81d7b74bc99b.png",
     }
   ],
   worstPerformance: {

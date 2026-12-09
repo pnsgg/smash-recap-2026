@@ -34,12 +34,16 @@ export async function loader({ params }: Route.LoaderArgs) {
   return cardResponse(
     {
       layout: "profile",
-      kicker: `Season ${RECAP_YEAR} · Tournament organiser`,
+      kicker: `Season ${RECAP_YEAR}`,
       name: summary.gamerTag,
       slot: "TO",
-      caption: summary.gamerTag,
+      caption: "Tournament organizer",
       avatarUrl: await inlineImage(summary.avatarUrl),
-      stats: [{ label: "Tournaments run", value: formatNumber(summary.totalTournaments), gold: true }],
+      stats: [
+        { label: "Tournaments run", value: formatNumber(summary.totalTournaments) },
+        { label: "Events", value: formatNumber(summary.totalEvents) },
+        { label: "Games run", value: formatNumber(summary.gamesRun) },
+      ],
     },
     "final",
   );

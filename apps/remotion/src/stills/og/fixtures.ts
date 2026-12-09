@@ -152,6 +152,7 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           characterName: "Fahkumram",
           stockIconUrl:
             "https://images.start.gg/images/character/2700/image-a72476335d355fddb6c2f9a67506efae-optimized.png",
+          renderUrl: null,
         },
         {
           name: "KRX | LowHigh",
@@ -159,6 +160,7 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           characterName: "Bryan",
           stockIconUrl:
             "https://images.start.gg/images/character/2409/image-0c402d1284938307a26ec79c03e27ade-optimized.png?ehk=u2DqFkk9wCeHWqeYP1KNNx5HqG6bWqz6RZT5U7PT7CI%3D&ehkOptimized=Et%2FFUoNYsWgftqbAcU5%2F8NI7N056v7UHZqx3eH0%2B8zk%3D",
+          renderUrl: null,
         },
         {
           name: "TeamYAMASA | NOBI",
@@ -166,6 +168,7 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           characterName: "Steve",
           stockIconUrl:
             "https://images.start.gg/images/character/2435/image-7443a83c91d42b785475e97779459d5a-optimized.png?ehk=VFJDetZ%2BvsNK9GqdydrnYRcZ%2FvRpLg5vhlQpQsxocYM%3D&ehkOptimized=0Ek955n5pQhdJWx%2BU7rcinwkZTHbm3DD0PagF3FGBCQ%3D",
+          renderUrl: null,
         },
         {
           name: "Kanme | Shadow 20z",
@@ -173,6 +176,7 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           characterName: "Zafina",
           stockIconUrl:
             "https://images.start.gg/images/character/2438/image-7c23ec9faa5c77493b6dfb9b8fe797f2-optimized.png?ehk=YHIQd5%2BprANJL9Ed%2BqPaJCSkac1IZjzl8VZubE5I5p8%3D&ehkOptimized=DmK4ANpnuRY0kspmj8GV7rBkDfNXESfqzcSDR3%2BRHy8%3D",
+          renderUrl: null,
         },
       ],
     },
@@ -192,18 +196,21 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           characterName: "Feng",
           stockIconUrl:
             "https://images.start.gg/images/character/2412/image-213d116666a16a2ead8bf0e00426b56e-optimized.png?ehk=K7KehIKbrxiOVg7dd7OaIItD4G5sl1fMg8GDxLrZPYk%3D&ehkOptimized=2CZFbIqYrO3fnfbYO0eYPrb8gfJKWjQb%2B01aneKcuCY%3D",
+          renderUrl: null,
         },
         {
           name: "GodLike | KEISUKE",
           seed: 12,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "T1 | EDGE",
           seed: 28,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "NASR | Tekken Master",
@@ -211,6 +218,7 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           characterName: "Eddy",
           stockIconUrl:
             "https://images.start.gg/images/character/2446/image-173e6c5b2108205e0eb837fe0333406f-optimized.png?ehk=xZOCoFXlhC3tAyqQi3pzvtjxMKTyFpG4HMWp58%2BRFio%3D&ehkOptimized=G4JOCxRiqwFfyYafblmNgQKMMSedEOOhUuxG3xU0LN4%3D",
+          renderUrl: null,
         },
       ],
     },
@@ -230,6 +238,7 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           characterName: "Dragunov",
           stockIconUrl:
             "https://images.start.gg/images/character/2433/image-aba445ea5f7ddca6a60544730edcb70c-optimized.png?ehk=fYjV1ctsLiaIQSLwCg4pVHU1Ouc62%2BuHpys3clqX0Yg%3D&ehkOptimized=B%2FRroSRoTW5HcLRrAZsT%2Bmz8784lKbz6aYBM1uLA0NE%3D",
+          renderUrl: null,
         },
         {
           name: "QAD | THE JON",
@@ -237,6 +246,7 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           characterName: "Armor King",
           stockIconUrl:
             "https://images.start.gg/images/character/2804/image-2c20b0b071e8106f7dc57d49cb4ae624-optimized.png",
+          renderUrl: null,
         },
         {
           name: "Heera Malik",
@@ -244,12 +254,14 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           characterName: "Steve",
           stockIconUrl:
             "https://images.start.gg/images/character/2435/image-7443a83c91d42b785475e97779459d5a-optimized.png?ehk=VFJDetZ%2BvsNK9GqdydrnYRcZ%2FvRpLg5vhlQpQsxocYM%3D&ehkOptimized=0Ek955n5pQhdJWx%2BU7rcinwkZTHbm3DD0PagF3FGBCQ%3D",
+          renderUrl: null,
         },
         {
           name: "Mohsin Ali",
           seed: 34,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
       ],
     },
@@ -269,6 +281,7 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           characterName: "Feng",
           stockIconUrl:
             "https://images.start.gg/images/character/2412/image-213d116666a16a2ead8bf0e00426b56e-optimized.png?ehk=K7KehIKbrxiOVg7dd7OaIItD4G5sl1fMg8GDxLrZPYk%3D&ehkOptimized=2CZFbIqYrO3fnfbYO0eYPrb8gfJKWjQb%2B01aneKcuCY%3D",
+          renderUrl: null,
         },
         {
           name: "RB | Cuddle_core",
@@ -276,6 +289,7 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           characterName: "Alisa",
           stockIconUrl:
             "https://images.start.gg/images/character/2406/image-51d947ad24568cf449e9ccf628b304df-optimized.png?ehk=U%2B9h9w5IWWsZ7D8Mq3RrYLhdcwtBmX2C%2FB9nTnHi7dU%3D&ehkOptimized=Q0souaRNpZ2VTtUjNsTfMhVG5RZCSsrzrXA6yAFIrzA%3D",
+          renderUrl: null,
         },
         {
           name: "BOLT | Trunkiez",
@@ -283,12 +297,14 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           characterName: "Heihachi",
           stockIconUrl:
             "https://images.start.gg/images/character/2598/image-486c3bc0c2c5ec04f460bcc976a9d8ca-optimized.png?ehk=E8bZbCoSBy03Mp%2FPov6acfx6vKW2SnPHl4Mc1p%2FJm%2F4%3D&ehkOptimized=%2BRSit1PWQIk%2F8dwh2vtK5dPoo8gDZK1%2FCvC9ulSkCd0%3D",
+          renderUrl: null,
         },
         {
           name: "S.A.M.",
           seed: 17,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
       ],
     },
@@ -307,24 +323,28 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
           seed: 5,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "VIT | JeonDDing",
           seed: 10,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "DNS | CBM",
           seed: 11,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "Z10 | qudans",
           seed: 15,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
       ],
     },
@@ -336,6 +356,7 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
       characterName: "Miary Zo",
       stockIconUrl:
         "https://images.start.gg/images/character/2805/image-8f4b77ac7803cc0ce6e62b86852f10be-optimized.png",
+      renderUrl: null,
     },
     {
       name: "VARREL | Rangchu",
@@ -343,18 +364,21 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
       characterName: "Fahkumram",
       stockIconUrl:
         "https://images.start.gg/images/character/2700/image-a72476335d355fddb6c2f9a67506efae-optimized.png",
+      renderUrl: null,
     },
     {
       name: "GodLike | KEISUKE",
       count: 2,
       characterName: null,
       stockIconUrl: null,
+      renderUrl: null,
     },
     {
       name: "KRX | Crescent",
       count: 2,
       characterName: null,
       stockIconUrl: null,
+      renderUrl: null,
     },
     {
       name: "KRX | LowHigh",
@@ -362,12 +386,14 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
       characterName: "Bryan",
       stockIconUrl:
         "https://images.start.gg/images/character/2409/image-0c402d1284938307a26ec79c03e27ade-optimized.png?ehk=u2DqFkk9wCeHWqeYP1KNNx5HqG6bWqz6RZT5U7PT7CI%3D&ehkOptimized=Et%2FFUoNYsWgftqbAcU5%2F8NI7N056v7UHZqx3eH0%2B8zk%3D",
+      renderUrl: null,
     },
     {
       name: "T1 | EDGE",
       count: 2,
       characterName: null,
       stockIconUrl: null,
+      renderUrl: null,
     },
     {
       name: "TeamYAMASA | NOBI",
@@ -375,6 +401,7 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
       characterName: "Lars",
       stockIconUrl:
         "https://images.start.gg/images/character/2420/image-00177698e46071d14680b6fd9a2fa5df-optimized.png?ehk=xh8oc07tJIZ2bu9RLmslf9LwaMif29IBE9R5gwyYs%2FQ%3D&ehkOptimized=6BMFfuz2JgzZB9KgNVhuF4w8nnWAHaVc9YnZ7Q6riNM%3D",
+      renderUrl: null,
     },
     {
       name: "VARREL | PINYA",
@@ -382,12 +409,14 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
       characterName: "Raven",
       stockIconUrl:
         "https://images.start.gg/images/character/2431/image-45590e6fecaece6b81f38ea3c2f33411-optimized.png?ehk=3410MGvGo1uHtdROq2iPHyHvS74685izT3gBJKP5AIU%3D&ehkOptimized=xvr5bKivbqhHESxgSbb3cwkIs8aTQVIE6JbGMzp8Wt4%3D",
+      renderUrl: null,
     },
     {
       name: "VIT | JeonDDing",
       count: 2,
       characterName: null,
       stockIconUrl: null,
+      renderUrl: null,
     },
     {
       name: "Weibo | kkokkoma",
@@ -395,6 +424,7 @@ export const arslanAshTekken8Recap: PlayerRecapProps = {
       characterName: "Feng",
       stockIconUrl:
         "https://images.start.gg/images/character/2412/image-213d116666a16a2ead8bf0e00426b56e-optimized.png?ehk=K7KehIKbrxiOVg7dd7OaIItD4G5sl1fMg8GDxLrZPYk%3D&ehkOptimized=2CZFbIqYrO3fnfbYO0eYPrb8gfJKWjQb%2B01aneKcuCY%3D",
+      renderUrl: null,
     },
   ],
   worstPerformance: {
@@ -706,6 +736,7 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
           characterName: "Akuma",
           stockIconUrl:
             "https://images.start.gg/images/character/2495/image-ce2ded44a84ef6e7e37655a122694148-optimized.png",
+          renderUrl: null,
         },
         {
           name: "LeDojo | JuniorLeo",
@@ -713,6 +744,7 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
           characterName: "Ken",
           stockIconUrl:
             "https://images.start.gg/images/character/2281/image-162eff7bd5d72ade2b5f919292231ef6-optimized.png?ehk=nd7nZBsjeerBOg8QrK2UP1YWiebnIRsJy4SwdrBQBwI%3D&ehkOptimized=7XNJikCRVJ%2BGSONVs68PRcW2m4J9cxMOsqx2jD0%2Ft%2F4%3D",
+          renderUrl: null,
         },
         {
           name: "VLK | Linkexelo",
@@ -720,12 +752,14 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
           characterName: "Elena",
           stockIconUrl:
             "https://images.start.gg/images/character/2699/image-b04454e265fa011b919b2333bb8cee0b-optimized.png",
+          renderUrl: null,
         },
         {
           name: "Brams",
           seed: 64,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
       ],
     },
@@ -744,24 +778,28 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
           seed: 111,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "306 | TammySSBM",
           seed: 1007,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "でん",
           seed: 2287,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "どりばー",
           seed: 4079,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
       ],
     },
@@ -781,6 +819,7 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
           characterName: "Cammy",
           stockIconUrl:
             "https://images.start.gg/images/character/2272/image-5e9439569821b47b4830e8dd55da0f21-optimized.png?ehk=utw7bhM6xSAEpboiJyAlAt6v3wrl4cck5Zr8BWNBmro%3D&ehkOptimized=SjoqNS0HvtBWWyiOUsEE%2Byivy5ImX6hl9Sp%2FKf7SvVM%3D",
+          renderUrl: null,
         },
         {
           name: "Beslem",
@@ -788,6 +827,7 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
           characterName: "Akuma",
           stockIconUrl:
             "https://images.start.gg/images/character/2495/image-ce2ded44a84ef6e7e37655a122694148-optimized.png",
+          renderUrl: null,
         },
         {
           name: "tooru",
@@ -795,6 +835,7 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
           characterName: "Kimberly",
           stockIconUrl:
             "https://images.start.gg/images/character/2282/image-4654da7cbf10ddde6522c15c35fbda21-optimized.png?ehk=cWtFGexIrzPTNbwd92V1ToqpwUHDlN7JyUzN3wB2Z2o%3D&ehkOptimized=BKEJP8qJ1nKW1UiELSi8xgCB%2BOdh%2BlcDsklPLaBEz9s%3D",
+          renderUrl: null,
         },
         {
           name: "Senor Power",
@@ -802,6 +843,7 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
           characterName: "Luke",
           stockIconUrl:
             "https://images.start.gg/images/character/2284/image-0123ce6490f47da254914b9944b03084-optimized.png?ehk=9Sw8DDcYTTeppoAutJlhL5QicI3EImd1Op9BRUpCKEg%3D&ehkOptimized=md%2B%2FsW%2BFxs5p0c6QL64P8FtPSQ3hG5GKeFxvmUmaBYA%3D",
+          renderUrl: null,
         },
       ],
     },
@@ -820,24 +862,28 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
           seed: 6,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "Senor Power",
           seed: 12,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "Railgun",
           seed: 14,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "LeDojo | JuniorLeo",
           seed: 15,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
       ],
     },
@@ -856,24 +902,28 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
           seed: 2,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "The fool | Uriche",
           seed: 4,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "will2pac",
           seed: 8,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
         {
           name: "M A L D O",
           seed: 14,
           characterName: null,
           stockIconUrl: null,
+          renderUrl: null,
         },
       ],
     },
@@ -885,6 +935,7 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
       characterName: "Cammy",
       stockIconUrl:
         "https://images.start.gg/images/character/2272/image-5e9439569821b47b4830e8dd55da0f21-optimized.png?ehk=utw7bhM6xSAEpboiJyAlAt6v3wrl4cck5Zr8BWNBmro%3D&ehkOptimized=SjoqNS0HvtBWWyiOUsEE%2Byivy5ImX6hl9Sp%2FKf7SvVM%3D",
+      renderUrl: null,
     },
     {
       name: "M A L D O",
@@ -892,6 +943,7 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
       characterName: "Dee Jay",
       stockIconUrl:
         "https://images.start.gg/images/character/2274/image-c267e6cf29e8187ce8f4dbeac2a07e21-optimized.png?ehk=0P7L2D6ezenxBNT6zhLffaNRo7kwT%2FSwSL7GgF%2BWI%2B8%3D&ehkOptimized=U5%2Fqr09axuqY0%2B8vaRzxbI1VywbhWHyPZjRNBLR5F%2B0%3D",
+      renderUrl: null,
     },
     {
       name: "Ares",
@@ -899,6 +951,7 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
       characterName: "Chun-Li",
       stockIconUrl:
         "https://images.start.gg/images/character/2273/image-ffa79b25824f7f1e4fe6fbd54e2bb13a-optimized.png?ehk=B13Y8VQt%2BJSGnXch5B2m5fhsWon33Myfh%2BSLlTdvSI0%3D&ehkOptimized=e3GCwkS4otORkLBE4r8xydNkQ4HGUhiYCbim4K%2F%2Ba2A%3D",
+      renderUrl: null,
     },
     {
       name: "Beslem",
@@ -906,18 +959,21 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
       characterName: "Akuma",
       stockIconUrl:
         "https://images.start.gg/images/character/2495/image-ce2ded44a84ef6e7e37655a122694148-optimized.png",
+      renderUrl: null,
     },
     {
       name: "LaDOSE | Akim",
       count: 3,
       characterName: null,
       stockIconUrl: null,
+      renderUrl: null,
     },
     {
       name: "leith",
       count: 3,
       characterName: null,
       stockIconUrl: null,
+      renderUrl: null,
     },
     {
       name: "Linkexelo",
@@ -925,6 +981,7 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
       characterName: "Elena",
       stockIconUrl:
         "https://images.start.gg/images/character/2699/image-b04454e265fa011b919b2333bb8cee0b-optimized.png",
+      renderUrl: null,
     },
     {
       name: "Tredi FC | Alphen",
@@ -932,12 +989,14 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
       characterName: "Cammy",
       stockIconUrl:
         "https://images.start.gg/images/character/2272/image-5e9439569821b47b4830e8dd55da0f21-optimized.png?ehk=utw7bhM6xSAEpboiJyAlAt6v3wrl4cck5Zr8BWNBmro%3D&ehkOptimized=SjoqNS0HvtBWWyiOUsEE%2Byivy5ImX6hl9Sp%2FKf7SvVM%3D",
+      renderUrl: null,
     },
     {
       name: "AG.AL | Kilzyou",
       count: 2,
       characterName: null,
       stockIconUrl: null,
+      renderUrl: null,
     },
     {
       name: "AOE | TessTary",
@@ -945,6 +1004,7 @@ export const misterCrimsonSf6Recap: PlayerRecapProps = {
       characterName: "C. Viper",
       stockIconUrl:
         "https://images.start.gg/images/character/2798/image-c722a696d8df8c2e06cb964a0fc6fc2c-optimized.png",
+      renderUrl: null,
     },
   ],
   worstPerformance: {
