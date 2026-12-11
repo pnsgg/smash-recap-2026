@@ -5,6 +5,8 @@ import { TournamentOrganizerRecapArcade } from "./compositions/TournamentOrganiz
 import { OgStills } from "./stills/og/OgStills";
 import { PlayerStatsCardStill } from "./stills/card/PlayerStatsCard";
 import { OrganizerStatsCardStill } from "./stills/card/OrganizerStatsCard";
+import { PlayerVhsCardStill } from "./stills/card/PlayerVhsCard";
+import { OrganizerVhsCardStill } from "./stills/card/OrganizerVhsCard";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -13,6 +15,8 @@ export const RemotionRoot: React.FC = () => {
         <PlayerRecapArcade />
         <TournamentOrganizerRecapArcade />
         <Folder name="still-images">
+          <PlayerVhsCardStill />
+          <OrganizerVhsCardStill />
           <PlayerStatsCardStill />
           <OrganizerStatsCardStill />
         </Folder>
