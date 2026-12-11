@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/pnsgg/smash-recap-2026/compare/smash-recap-v1.11.1...smash-recap-v1.12.0) (2026-12-06)
+
+
+### Features
+
+* **web:** redesign the link previews after the recap card ([#147](https://github.com/pnsgg/smash-recap-2026/issues/147)) ([35cc36a](https://github.com/pnsgg/smash-recap-2026/commit/35cc36aecd8ad796f4700939867f7226b931dc54))
+
 ## [1.11.1](https://github.com/pnsgg/smash-recap-2026/compare/smash-recap-v1.11.0...smash-recap-v1.11.1) (2026-12-05)
 
 
