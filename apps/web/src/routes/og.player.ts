@@ -1,4 +1,5 @@
 import { DEFAULT_GAME } from "@shared";
+import { previewCutout } from "@video/lib/characters";
 import { fetchPlayerSummary, gameFromUrl, toDiscriminator } from "../api";
 import { RECAP_YEAR } from "../config";
 import { formatNumber } from "../lib/stats";
@@ -34,9 +35,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   }
 
   const summary = result.data;
+  const cutout = summary.mainCharacter ? previewCutout(summary.mainCharacter.characterId) : null;
   const [avatarUrl, renderUrl] = await Promise.all([
     inlineImage(summary.avatarUrl),
-    inlineImage(summary.mainCharacter?.renderUrl),
+    (cutout ? inlineImage(new URL(`/${cutout}`, request.url).href) : Promise.resolve(null)).then(
+      (picture) => picture ?? inlineImage(summary.mainCharacter?.renderUrl),
+    ),
   ]);
   const ranking = summary.ranking;
   return cardResponse(

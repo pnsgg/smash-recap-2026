@@ -299,3 +299,8 @@ export const characterPicture = (characterId: string, fallback: string | null) =
     untouched: UNTOUCHED.some((game) => file.startsWith(game)),
   };
 };
+
+export const previewCutout = (characterId: string) => {
+  const file = PICTURES[characterId];
+  return file && UNTOUCHED.some((game) => file.startsWith(game)) ? `og-characters/${file.replace(/\.webp$/, ".png")}` : null;
+};
