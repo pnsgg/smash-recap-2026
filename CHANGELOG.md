@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.13.0](https://github.com/pnsgg/smash-recap-2026/compare/smash-recap-v1.12.0...smash-recap-v1.13.0) (2026-12-12)
+
+
+### Features
+
+* Futura recap cards, richer card stats and a lighter phone layout ([#152](https://github.com/pnsgg/smash-recap-2026/issues/152)) ([e623da0](https://github.com/pnsgg/smash-recap-2026/commit/e623da0bdaaf611968cd9ea7d6deb7f0bd1e7934))
+* redesign card and OG images ([#149](https://github.com/pnsgg/smash-recap-2026/issues/149)) ([6914df0](https://github.com/pnsgg/smash-recap-2026/commit/6914df06641e15f4428d56508eb9e37da3a7ac8b))
+* redesign the cards into a VHS vibe and download characters assets ([#151](https://github.com/pnsgg/smash-recap-2026/issues/151)) ([5dbadaa](https://github.com/pnsgg/smash-recap-2026/commit/5dbadaa510bc088271869c1acc8d26066913c14f))
+
 ## [1.12.0](https://github.com/pnsgg/smash-recap-2026/compare/smash-recap-v1.11.1...smash-recap-v1.12.0) (2026-12-06)
 
 
