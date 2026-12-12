@@ -1,6 +1,6 @@
 import { staticFile } from "remotion";
 
-const PICTURES: Record<string, string> = {
+export const PICTURES: Record<string, string> = {
   "1": "melee/bowser.webp",
   "2": "melee/captain-falcon.webp",
   "3": "melee/donkey-kong.webp",
@@ -268,9 +268,28 @@ const PICTURES: Record<string, string> = {
   "2596": "street-fighter-6/terry.webp",
   "3229": "street-fighter-6/yasmine.webp",
   "2288": "street-fighter-6/zangief.webp",
+  "2714": "2xko/ahri.webp",
+  "3336": "2xko/akali.webp",
+  "2789": "2xko/blitzcrank.webp",
+  "2711": "2xko/braum.webp",
+  "2945": "2xko/caitlyn.webp",
+  "2717": "2xko/darius.webp",
+  "2713": "2xko/ekko.webp",
+  "2716": "2xko/illaoi.webp",
+  "2712": "2xko/jinx.webp",
+  "3466": "2xko/lux.webp",
+  "2799": "2xko/random.webp",
+  "3636": "2xko/samira.webp",
+  "3206": "2xko/senna.webp",
+  "3637": "2xko/sett.webp",
+  "2796": "2xko/teemo.webp",
+  "3205": "2xko/thresh.webp",
+  "2788": "2xko/vi.webp",
+  "2795": "2xko/warwick.webp",
+  "2715": "2xko/yasuo.webp",
 };
 
-const UNTOUCHED = ["tekken-8/", "street-fighter-6/", "rivals-of-aether/", "rivals-of-aether-ii/"];
+const UNTOUCHED = ["tekken-8/", "street-fighter-6/", "2xko/", "rivals-of-aether/", "rivals-of-aether-ii/"];
 
 export const characterPicture = (characterId: string, fallback: string | null) => {
   const file = PICTURES[characterId];

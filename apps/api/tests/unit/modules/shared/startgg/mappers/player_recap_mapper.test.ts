@@ -1166,4 +1166,51 @@ describe('PlayerRecapMapper - stages', () => {
   test('ignores stages for Street Fighter 6', () => {
     expect(firstGame({ id: '43868', name: 'Street Fighter 6' }).stage).toBeNull()
   })
+
+  test('ignores stages for 2XKO', () => {
+    expect(firstGame({ id: '64423', name: '2XKO' }).stage).toBeNull()
+  })
+
+  describe('mixed events', () => {
+    const pick = (entrantId: string, characterId: string, name: string) => ({
+      entrant: { id: entrantId },
+      participant: null,
+      character: { id: characterId, name },
+    })
+
+    const mixedEvent = (myPlayers: { id: string }[]): EventResult => {
+      const event = structuredClone(eventFor({ id: '64423', name: '2XKO' }))
+      const entrant = event.userEntrant!
+      const set = entrant.paginatedSets!.nodes![0]!
+      event.type = 7
+      entrant.players = myPlayers
+      set.slots![1]!.entrant!.players = myPlayers
+      set.games![0]!.selections = [
+        pick('entrant-1', '2714', 'Ahri'),
+        pick('entrant-1', '2796', 'Teemo'),
+        pick('2', '2712', 'Jinx'),
+        pick('2', '2796', 'Teemo'),
+      ] as NonNullable<NonNullable<typeof set.games>[number]>['selections']
+      return event
+    }
+
+    const mapped = (myPlayers: { id: string }[]) =>
+      mapPlayerRecap(playerId, playerHeader, [mixedEvent(myPlayers)]).player.tournaments[0]!.events[0]!
+
+    test('counts a solo entry like singles, with both champions of each game', () => {
+      const event = mapped([{ id: 'player-123' }])
+      expect(event.isTeams()).toBe(false)
+      expect(event.getPlayerCharacters(playerId).map((c) => c.name)).toEqual(['Ahri', 'Teemo'])
+      expect(event.getPlayerLossesAgainstCharacters(playerId).map((r) => r.opponentCharacter.name)).toEqual([
+        'Jinx',
+        'Teemo',
+      ])
+    })
+
+    test('counts a duo entry like teams, without the champions start.gg does not tie to a player', () => {
+      const event = mapped([{ id: 'player-123' }, { id: 'partner-456' }])
+      expect(event.isTeams()).toBe(true)
+      expect(event.getPlayerCharacters(playerId)).toEqual([])
+    })
+  })
 })

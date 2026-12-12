@@ -237,11 +237,15 @@ function mapEvent(
     throw new Error('Cannot map event. Reason: Event type is missing')
   }
 
+  const isDuoEntry = (userEntrant.players?.length ?? 0) > 1
+
   let eventType: EventType
   if (rawEventType === 1) {
     eventType = EventType.SINGLES
   } else if (rawEventType === 2 || rawEventType === 5) {
     eventType = EventType.TEAMS
+  } else if (rawEventType === 7) {
+    eventType = isDuoEntry ? EventType.TEAMS : EventType.SINGLES
   } else {
     throw new Error(`Cannot map event. Reason: Unsupported event type code: ${rawEventType}`)
   }
@@ -257,7 +261,8 @@ function mapEvent(
       participantsMap,
       targetPlayerId,
       characterImages,
-      tracksStages(videogameId)
+      tracksStages(videogameId),
+      rawEventType === 7 && isDuoEntry ? userEntrant.id.toString() : null
     )
     if (mappedSet) sets.push(mappedSet)
   }
@@ -284,7 +289,8 @@ function mapSet(
   participantsMap: Map<string, Participant>,
   targetPlayerId: PlayerId,
   characterImages: CharacterImageLookup,
-  stagesTracked: boolean
+  stagesTracked: boolean,
+  unattributedPicksOf: string | null
 ): Set | null {
   const competitors = new Map<PlayerId, SetPlayer>()
 
@@ -355,7 +361,7 @@ function mapSet(
   const games: Game[] = []
   for (const rawGame of rawSet.games || []) {
     if (!rawGame) continue
-    const mappedGame = mapGame(rawGame, entrantIdToPlayerId, characterImages, stagesTracked)
+    const mappedGame = mapGame(rawGame, entrantIdToPlayerId, characterImages, stagesTracked, unattributedPicksOf)
     if (mappedGame) games.push(mappedGame)
   }
 
@@ -385,7 +391,8 @@ function mapGame(
   rawGame: GameResult,
   entrantIdToPlayerId: Map<string, PlayerId>,
   characterImages: CharacterImageLookup,
-  stagesTracked: boolean
+  stagesTracked: boolean,
+  unattributedPicksOf: string | null
 ): Game | null {
   const gameWinnerPlayerId = rawGame.winnerId
     ? entrantIdToPlayerId.get(rawGame.winnerId.toString())
@@ -409,6 +416,8 @@ function mapGame(
     let playerId: PlayerId | undefined
     if (selection.participant?.player?.id) {
       playerId = asPlayerId(selection.participant.player.id.toString())
+    } else if (selection.entrant.id.toString() === unattributedPicksOf) {
+      continue
     } else {
       playerId = entrantIdToPlayerId.get(selection.entrant.id.toString())
     }

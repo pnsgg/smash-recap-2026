@@ -41,6 +41,8 @@ Games covered:
   - TEKKEN 8
 - Street Fighter
   - Street Fighter 6
+- 2XKO
+  - 2XKO
 
 ## How it works
 

@@ -114,7 +114,7 @@ export function RecapActions({ ready, shareUrl, name, recap }: Props) {
           {imageStatus === "failed"
             ? "The image could not be drawn. Try again."
             : saved
-              ? "Image saved. Attach it to your post, or post it from the Instagram app."
+              ? "Image saved. Attach it to your post."
               : "Download the image first, then post it."}
         </p>
       </div>

@@ -23,7 +23,6 @@ export const PlayerVhsCard: React.FC<PlayerCardProps> = (recap) => {
             label: "Best run",
             value: finish.tournamentName,
             sub: [
-              finish.eventName,
               finish.ultrankTier ? `Tier ${finish.ultrankTier}` : null,
               counted(finish.entrants, "entrant", "entrants"),
             ]
@@ -38,7 +37,7 @@ export const PlayerVhsCard: React.FC<PlayerCardProps> = (recap) => {
             number: `+${upset.factor}`,
             label: "Biggest upset",
             value: foe ?? upset.tournamentName,
-            sub: foe ? `${upset.tournamentName} · ${upset.eventName}` : upset.eventName,
+            sub: foe ? upset.tournamentName : null,
           },
         ]
       : series
