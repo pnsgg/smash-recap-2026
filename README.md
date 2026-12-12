@@ -8,23 +8,45 @@ Live at [startrecap.gg](https://startrecap.gg).
 
 <table align="center">
   <tr>
-    <td align="center" width="50%">
-      <img src="docs/images/startrecap-2026-sparg0.png">
-      <br><sub>Player · Super Smash Bros. Ultimate</sub>
+    <td align="center" width="33%">
+      <img src="docs/images/player-ultimate.png">
+      <br><sub>Super Smash Bros. Ultimate</sub>
     </td>
-    <td align="center" width="50%">
-      <img src="docs/images/startrecap-2026-cagt-organizer.png">
-      <br><sub>Tournament organizer</sub>
+    <td align="center" width="33%">
+      <img src="docs/images/player-melee.png">
+      <br><sub>Super Smash Bros. Melee</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/player-brawl.png">
+      <br><sub>Super Smash Bros. Brawl</sub>
     </td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <img src="docs/images/player-card-tekken8.png">
-      <br><sub>Player · TEKKEN 8</sub>
+    <td align="center" width="33%">
+      <img src="docs/images/player-rivals-of-aether.png">
+      <br><sub>Rivals of Aether</sub>
     </td>
-    <td align="center" width="50%">
-      <img src="docs/images/player-card-sf6.png">
-      <br><sub>Player · Street Fighter 6</sub>
+    <td align="center" width="33%">
+      <img src="docs/images/player-rivals-of-aether-ii.png">
+      <br><sub>Rivals of Aether II</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/player-tekken-8.png">
+      <br><sub>TEKKEN 8</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/images/player-street-fighter-6.png">
+      <br><sub>Street Fighter 6</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/player-2xko.png">
+      <br><sub>2XKO</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/organizer-cagt.png">
+      <br><sub>Tournament organizer</sub>
     </td>
   </tr>
 </table>
@@ -188,3 +210,12 @@ on `main` tags a version and publishes the image to the GitHub Container Registr
 - Data: [start.gg](https://www.start.gg).
 - Tournament tiers: [UltRank](https://www.ssbwiki.com/UltRank), through
   [kenniky/ultrank-database](https://github.com/kenniky/ultrank-database).
+- Character art, each © its owner:
+  - Super Smash Bros. © Nintendo, from [start.gg](https://www.start.gg).
+  - Rivals of Aether © Aether Studios, from [rivalsofaether.com](https://rivalsofaether.com).
+  - Rivals of Aether II © Offbrand Games, from the [Dragdown wiki](https://dragdown.wiki/wiki/RoA2).
+  - TEKKEN 8 © Bandai Namco Entertainment, from [Tekken Warehouse](https://tekkenwarehouse.com/tekken8/).
+  - Street Fighter 6 © Capcom, from [streetfighter.com](https://www.streetfighter.com/6/character).
+  - 2XKO © Riot Games, from the [2XKO Wiki](https://wiki.play2xko.com).
+- Super Smash Bros. Ultimate stage art © Nintendo, ripped by Random Talking Bush, from
+  [The Spriters Resource](https://www.spriters-resource.com/nintendo_switch/supersmashbrosultimate/).
