@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { reportDownload } from "../api";
 import { RECAP_YEAR } from "../config";
 import { SHARE_TARGETS } from "../lib/share";
 import type { RecapData } from "../pages/Recap";
@@ -32,6 +33,16 @@ export function RecapActions({ ready, shareUrl, name, recap }: Props) {
   useEffect(() => setVideoUnsupported(typeof VideoEncoder === "undefined"), []);
   const rendering = imageStatus === "rendering" || videoProgress !== null;
 
+  const report = (format: "image" | "video", outcome: "downloaded" | "failed" | "unsupported") => {
+    if (!recap) return;
+    reportDownload({
+      format,
+      kind: recap.kind,
+      outcome,
+      ...(recap.kind === "player" ? { videogameId: recap.game.id } : {}),
+    });
+  };
+
   const downloadVideo = async () => {
     if (!recap) return;
     setVideoFailed(false);
@@ -44,13 +55,16 @@ export function RecapActions({ ready, shareUrl, name, recap }: Props) {
       try {
         const { blob, extension } = await renderRecapVideo(recap, { onProgress: setVideoProgress });
         downloadBlob(blob, recapVideoName(recap, extension, RECAP_YEAR));
+        report("video", "downloaded");
       } catch (error) {
-        if (error instanceof VideoUnsupportedError) setVideoUnsupported(true);
-        else throw error;
+        if (!(error instanceof VideoUnsupportedError)) throw error;
+        setVideoUnsupported(true);
+        report("video", "unsupported");
       }
     } catch (error) {
       console.error(error);
       setVideoFailed(true);
+      report("video", "failed");
     } finally {
       setVideoProgress(null);
     }
@@ -63,11 +77,13 @@ export function RecapActions({ ready, shareUrl, name, recap }: Props) {
       const { renderRecapImage, recapImageName, downloadBlob } = await import("../lib/recapImage");
       const png = await renderRecapImage(recap);
       downloadBlob(png, recapImageName(recap));
+      report("image", "downloaded");
       setSaved(true);
       setImageStatus("idle");
     } catch (error) {
       console.error(error);
       setImageStatus("failed");
+      report("image", "failed");
     }
   };
 

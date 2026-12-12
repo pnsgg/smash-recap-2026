@@ -20,7 +20,16 @@ export class RedisKeyCounter implements KeyCounter {
     return members.length > 0 ? this.client.sadd(key, ...members) : Promise.resolve(0)
   }
 
-  size(key: string) {
-    return this.client.scard(key)
+  members(key: string) {
+    return this.client.smembers(key)
+  }
+
+  increment(key: string, field: string) {
+    return this.client.hincrby(key, field, 1)
+  }
+
+  async counters(key: string) {
+    const hash = await this.client.hgetall(key)
+    return Object.fromEntries(Object.entries(hash ?? {}).map(([field, value]) => [field, Number(value)]))
   }
 }

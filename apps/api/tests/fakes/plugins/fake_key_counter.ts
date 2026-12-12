@@ -3,6 +3,7 @@ import type { KeyCounter } from '#stats/domain/ports/key_counter'
 /** Fixed keys, matched against Redis-style patterns where `*` matches anything, and sets that grow. */
 export class FakeKeyCounter implements KeyCounter {
   private readonly sets: Map<string, Set<string>>
+  private readonly hashes = new Map<string, Map<string, number>>()
 
   constructor(
     private readonly cachedKeys: string[],
@@ -23,7 +24,18 @@ export class FakeKeyCounter implements KeyCounter {
     return members.length
   }
 
-  async size(key: string) {
-    return this.sets.get(key)?.size ?? 0
+  async members(key: string) {
+    return [...(this.sets.get(key) ?? [])]
+  }
+
+  async increment(key: string, field: string) {
+    const hash = this.hashes.get(key) ?? new Map<string, number>()
+    hash.set(field, (hash.get(field) ?? 0) + 1)
+    this.hashes.set(key, hash)
+    return hash.get(field)
+  }
+
+  async counters(key: string) {
+    return Object.fromEntries(this.hashes.get(key) ?? [])
   }
 }
