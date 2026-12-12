@@ -170,7 +170,7 @@ export function presentPlayerSummary(recap: ReturnType<typeof presentPlayerRecap
     avatarUrl: recap.avatarUrl,
     totalTournaments: recap.totalTournaments,
     totalSets: recap.totalSets,
-    mainCharacter: main ? { characterName: main.characterName, renderUrl: main.renderUrl } : null,
+    mainCharacter: main ? { characterId: main.characterId, characterName: main.characterName, renderUrl: main.renderUrl } : null,
     setsWon: recap.setRecord.won,
     setsLost: recap.setRecord.lost,
     ranking: ranking ? { rank: ranking.rank, seriesName: ranking.seriesName, title: ranking.title } : null,

@@ -210,7 +210,7 @@ export const playerSummaryResponseSchema = t.Object({
   avatarUrl: t.Nullable(t.String()),
   totalTournaments: t.Number(),
   totalSets: t.Number(),
-  mainCharacter: t.Nullable(t.Object({ characterName: t.String(), renderUrl: t.Nullable(t.String()) })),
+  mainCharacter: t.Nullable(t.Object({ characterId: t.String(), characterName: t.String(), renderUrl: t.Nullable(t.String()) })),
   setsWon: t.Number(),
   setsLost: t.Number(),
   ranking: t.Nullable(t.Object({ rank: t.Number(), seriesName: t.String(), title: t.String() })),
