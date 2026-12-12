@@ -158,14 +158,7 @@ export class Set {
    * Retrieves characters played by a player in this set.
    */
   getPlayerCharacters(playerId: PlayerId): Character[] {
-    const characters: Character[] = []
-    for (const game of this.games) {
-      const char = game.getPlayerCharacter(playerId)
-      if (char) {
-        characters.push(char)
-      }
-    }
-    return characters
+    return this.games.flatMap((game) => game.getPlayerCharacters(playerId))
   }
 
   /** The character `playerId` played the most games with in this set; the first picked between equals. */
@@ -218,14 +211,7 @@ export class Set {
     const isDq = Array.from(this.competitors.values()).some((c) => c.isDisqualified)
     if (isDq) return []
 
-    const records: { opponentCharacter: Character; lost: boolean }[] = []
-    for (const game of this.games) {
-      const record = game.getPlayerLossAgainstCharacter(playerId)
-      if (record) {
-        records.push(record)
-      }
-    }
-    return records
+    return this.games.flatMap((game) => game.getPlayerLossesAgainstCharacters(playerId))
   }
 
   /**

@@ -60,11 +60,17 @@ export class Game {
   }
 
   /**
-   * Retrieves the character selected by a specific player in this game.
+   * Retrieves the characters selected by a specific player in this game, each once. Most games have one per
+   * player; tag games like 2XKO have two.
    */
-  getPlayerCharacter(playerId: PlayerId): Character | null {
-    const selection = this.selections.find((s) => s.playerId === playerId)
-    return selection ? selection.character : null
+  getPlayerCharacters(playerId: PlayerId): Character[] {
+    const characters = new Map<string, Character>()
+    for (const selection of this.selections) {
+      if (selection.playerId === playerId && !characters.has(selection.character.id)) {
+        characters.set(selection.character.id, selection.character)
+      }
+    }
+    return [...characters.values()]
   }
 
   /**
@@ -80,15 +86,13 @@ export class Game {
   }
 
   /**
-   * Analyzes if a player lost this game, returning the opponent's character and the outcome.
+   * Analyzes if a player lost this game, returning each character of the opponent and the outcome.
    */
-  getPlayerLossAgainstCharacter(
-    playerId: PlayerId
-  ): { opponentCharacter: Character; lost: boolean } | null {
-    if (this.winnerId === null) return null
+  getPlayerLossesAgainstCharacters(playerId: PlayerId): { opponentCharacter: Character; lost: boolean }[] {
+    if (this.winnerId === null) return []
 
     const mySelection = this.selections.find((s) => s.playerId === playerId)
-    if (!mySelection) return null
+    if (!mySelection) return []
 
     const opponentSelection = this.selections.find((s) => {
       if (s.entrantId && mySelection.entrantId) {
@@ -96,11 +100,9 @@ export class Game {
       }
       return s.playerId !== playerId
     })
-    if (!opponentSelection) return null
+    if (!opponentSelection) return []
 
-    return {
-      opponentCharacter: opponentSelection.character,
-      lost: this.winnerId !== playerId,
-    }
+    const lost = this.winnerId !== playerId
+    return this.getPlayerCharacters(opponentSelection.playerId).map((opponentCharacter) => ({ opponentCharacter, lost }))
   }
 }

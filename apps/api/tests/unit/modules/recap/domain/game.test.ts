@@ -14,48 +14,65 @@ describe('Game - constructor', () => {
   })
 })
 
-describe('Game - getPlayerCharacter', () => {
-  test('returns character if player has a selection', () => {
+describe('Game - getPlayerCharacters', () => {
+  test('returns the character if player has a selection', () => {
     const playerId = asPlayerId('1')
     const character = CharacterFactory.build({ name: 'Fox' })
     const game = GameFactory.build({
       selections: [new GameSelection(playerId, character)],
     })
 
-    expect(game.getPlayerCharacter(playerId)).toBe(character)
+    expect(game.getPlayerCharacters(playerId)).toEqual([character])
   })
 
-  test('returns null if player does not have a selection', () => {
+  test('returns nothing if player does not have a selection', () => {
     const playerId = asPlayerId('1')
     const game = GameFactory.build({
       selections: [],
     })
 
-    expect(game.getPlayerCharacter(playerId)).toBeNull()
+    expect(game.getPlayerCharacters(playerId)).toEqual([])
+  })
+
+  test('returns both characters of a tag game, each once', () => {
+    const playerId = asPlayerId('1')
+    const ahri = CharacterFactory.build({ name: 'Ahri' })
+    const teemo = CharacterFactory.build({ name: 'Teemo' })
+    const game = GameFactory.build({
+      selections: [
+        new GameSelection(playerId, ahri),
+        new GameSelection(playerId, teemo),
+        new GameSelection(asPlayerId('2'), ahri),
+        new GameSelection(asPlayerId('2'), ahri),
+      ],
+    })
+
+    expect(game.getPlayerCharacters(playerId)).toEqual([ahri, teemo])
+    expect(game.getPlayerCharacters(asPlayerId('2'))).toEqual([ahri])
   })
 })
 
-describe('Game - getPlayerLossAgainstCharacter', () => {
-  test('returns null if winnerId is null', () => {
+describe('Game - getPlayerLossesAgainstCharacters', () => {
+  test('returns nothing if winnerId is null', () => {
     const playerId = asPlayerId('1')
     const game = GameFactory.build({
       winnerId: null,
     })
 
-    expect(game.getPlayerLossAgainstCharacter(playerId)).toBeNull()
+    expect(game.getPlayerLossesAgainstCharacters(playerId)).toEqual([])
   })
 
-  test('returns null if player has no selection', () => {
+  test('returns nothing if player has no selection', () => {
     const playerId = asPlayerId('1')
     const game = GameFactory.build({
       winnerId: playerId,
       selections: [],
     })
 
-    expect(game.getPlayerLossAgainstCharacter(playerId)).toBeNull()
+    expect(game.getPlayerLossesAgainstCharacters(playerId)).toEqual([])
   })
 
-  test('returns null if opponent has no selection', () => {
+  test('returns nothing if opponent has no selection', () => {
     const playerId = asPlayerId('1')
     const selection = new GameSelection(playerId, CharacterFactory.build())
     const game = GameFactory.build({
@@ -63,11 +80,11 @@ describe('Game - getPlayerLossAgainstCharacter', () => {
       selections: [selection],
     })
 
-    expect(game.getPlayerLossAgainstCharacter(playerId)).toBeNull()
+    expect(game.getPlayerLossesAgainstCharacters(playerId)).toEqual([])
   })
 })
 
-describe('Game - getPlayerLossAgainstCharacter (1v1)', () => {
+describe('Game - getPlayerLossesAgainstCharacters (1v1)', () => {
   test('returns opponent character and lost=true if player lost the game', () => {
     const playerId = asPlayerId('1')
     const opponentId = asPlayerId('2')
@@ -81,10 +98,7 @@ describe('Game - getPlayerLossAgainstCharacter (1v1)', () => {
       ],
     })
 
-    const result = game.getPlayerLossAgainstCharacter(playerId)
-    expect(result).not.toBeNull()
-    expect(result!.lost).toBe(true)
-    expect(result!.opponentCharacter).toBe(charOpponent)
+    expect(game.getPlayerLossesAgainstCharacters(playerId)).toEqual([{ opponentCharacter: charOpponent, lost: true }])
   })
 
   test('returns opponent character and lost=false if player won the game', () => {
@@ -100,14 +114,11 @@ describe('Game - getPlayerLossAgainstCharacter (1v1)', () => {
       ],
     })
 
-    const result = game.getPlayerLossAgainstCharacter(playerId)
-    expect(result).not.toBeNull()
-    expect(result!.lost).toBe(false)
-    expect(result!.opponentCharacter).toBe(charOpponent)
+    expect(game.getPlayerLossesAgainstCharacters(playerId)).toEqual([{ opponentCharacter: charOpponent, lost: false }])
   })
 })
 
-describe('Game - getPlayerLossAgainstCharacter (Teams)', () => {
+describe('Game - getPlayerLossesAgainstCharacters (Teams)', () => {
   test('returns opponent character and lost=true if player lost the game, ignoring teammate character', () => {
     const playerId = asPlayerId('1')
     const teammateId = asPlayerId('2')
@@ -128,10 +139,7 @@ describe('Game - getPlayerLossAgainstCharacter (Teams)', () => {
       ],
     })
 
-    const result = game.getPlayerLossAgainstCharacter(playerId)
-    expect(result).not.toBeNull()
-    expect(result!.lost).toBe(true)
-    expect(result!.opponentCharacter).toBe(charOpponent)
+    expect(game.getPlayerLossesAgainstCharacters(playerId)).toEqual([{ opponentCharacter: charOpponent, lost: true }])
   })
 
   test('returns opponent character and lost=false if player won the game, ignoring teammate character', () => {
@@ -154,10 +162,31 @@ describe('Game - getPlayerLossAgainstCharacter (Teams)', () => {
       ],
     })
 
-    const result = game.getPlayerLossAgainstCharacter(playerId)
-    expect(result).not.toBeNull()
-    expect(result!.lost).toBe(false)
-    expect(result!.opponentCharacter).toBe(charOpponent)
+    expect(game.getPlayerLossesAgainstCharacters(playerId)).toEqual([{ opponentCharacter: charOpponent, lost: false }])
+  })
+})
+
+describe('Game - getPlayerLossesAgainstCharacters (tag games)', () => {
+  test('returns each character of the opponent once', () => {
+    const playerId = asPlayerId('1')
+    const opponentId = asPlayerId('2')
+    const jinx = CharacterFactory.build({ name: 'Jinx' })
+    const teemo = CharacterFactory.build({ name: 'Teemo' })
+
+    const game = GameFactory.build({
+      winnerId: opponentId,
+      selections: [
+        new GameSelection(playerId, CharacterFactory.build({ name: 'Ahri' })),
+        new GameSelection(opponentId, jinx),
+        new GameSelection(opponentId, teemo),
+        new GameSelection(opponentId, teemo),
+      ],
+    })
+
+    expect(game.getPlayerLossesAgainstCharacters(playerId)).toEqual([
+      { opponentCharacter: jinx, lost: true },
+      { opponentCharacter: teemo, lost: true },
+    ])
   })
 })
 
