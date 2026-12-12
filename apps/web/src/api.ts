@@ -67,6 +67,12 @@ export async function fetchStats() {
 
 export type RecapStats = Awaited<ReturnType<typeof fetchStats>>;
 
+type DownloadEvent = Parameters<typeof client.api.v1.stats.downloads.post>[0];
+
+export function reportDownload(event: DownloadEvent) {
+  client.api.v1.stats.downloads.post(event, { fetch: { keepalive: true } }).catch(() => {});
+}
+
 export type PlayerSearchResult = Awaited<ReturnType<typeof searchPlayers>>[number];
 
 /**

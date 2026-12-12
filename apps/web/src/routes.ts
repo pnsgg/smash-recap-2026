@@ -8,5 +8,6 @@ export default [
   route("player/:discriminator/og.png", "routes/og.player.ts"),
   route("organizer/:discriminator", "routes/organizer.tsx"),
   route("organizer/:discriminator/og.png", "routes/og.organizer.ts"),
+  route("backstage", "routes/backstage.tsx"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;
