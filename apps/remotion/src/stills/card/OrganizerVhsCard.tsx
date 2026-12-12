@@ -1,16 +1,15 @@
 import { useEffect, useState } from "react";
 import { Img, Still, useDelayRender } from "remotion";
 import { licaneTournamentOrganiserRecap } from "@shared/fixtures/tournament-organiser-recap";
-import { CardImg, fullSize, thousands } from "./kit";
+import { counted, fullSize, loadImage, thousands } from "./kit";
 import type { OrganizerCardProps } from "./OrganizerStatsCard";
 import { HERO, SLEEVE, VHS, VhsCard, type Highlight } from "./vhs";
 
-const LABEL = { picture: 440, pad: 18, line: 42, lines: 2, center: 575, tilt: -4 } as const;
+const LABEL = { picture: 440, pad: 18, center: 575, tilt: -4 } as const;
 const CURL = { scale: 2, start: 0.8, bend: 1.25, flare: 0.0016, shade: 0.35, shadow: 0.55, blur: 22, margin: 40, radius: 6 } as const;
 const PAPER_CREAM = "#f8ecdc";
-const RULE = "rgba(27, 0, 21, 0.35)";
 const WIDTH = LABEL.picture + LABEL.pad * 2;
-const HEIGHT = WIDTH + LABEL.line * LABEL.lines;
+const HEIGHT = WIDTH;
 
 const flatLabel = (img: HTMLImageElement) => {
   const k = CURL.scale;
@@ -36,10 +35,6 @@ const flatLabel = (img: HTMLImageElement) => {
     LABEL.picture,
     LABEL.picture,
   );
-  ctx.fillStyle = RULE;
-  for (let i = 1; i <= LABEL.lines; i++) {
-    ctx.fillRect(LABEL.pad, LABEL.pad + LABEL.picture + LABEL.line * i - 2, LABEL.picture, 2);
-  }
   return canvas;
 };
 
@@ -105,23 +100,25 @@ const Label: React.FC<{ src: string }> = ({ src }) => {
       if (!live) return;
       if (next) setUrl(next);
       else setFailed(true);
-      continueRender(handle);
     };
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      try {
-        done(curledLabel(img));
-      } catch {
-        done(null);
-      }
-    };
-    img.onerror = () => done(null);
-    img.src = src;
+    loadImage(src).then(
+      (img) => {
+        try {
+          done(curledLabel(img));
+        } catch {
+          done(null);
+        }
+      },
+      () => done(null),
+    );
     return () => {
       live = false;
     };
-  }, [src, handle, continueRender]);
+  }, [src]);
+
+  useEffect(() => {
+    if (url || failed) continueRender(handle);
+  }, [url, failed, handle, continueRender]);
 
   return (
     <div
@@ -139,23 +136,6 @@ const Label: React.FC<{ src: string }> = ({ src }) => {
           src={url}
           style={{ width: WIDTH + CURL.margin * 2, height: HEIGHT + CURL.margin * 2, display: "block" }}
         />
-      ) : failed ? (
-        <div
-          style={{
-            margin: CURL.margin,
-            padding: LABEL.pad,
-            background: PAPER_CREAM,
-            borderRadius: CURL.radius,
-          }}
-        >
-          <CardImg
-            src={src}
-            style={{ width: LABEL.picture, height: LABEL.picture, objectFit: "cover" }}
-          />
-          {Array.from({ length: LABEL.lines }, (_, i) => (
-            <div key={i} style={{ height: LABEL.line, borderBottom: `2px solid ${RULE}`, boxSizing: "border-box" }} />
-          ))}
-        </div>
       ) : null}
     </div>
   );
@@ -179,7 +159,7 @@ export const OrganizerVhsCard: React.FC<OrganizerCardProps> = (recap) => {
             number: null,
             label: "Biggest tournament",
             value: biggest.tournamentName,
-            sub: `${thousands(biggest.attendees)} attendees`,
+            sub: counted(biggest.attendees, "attendee", "attendees"),
             image: fullSize(biggest.tournamentImageUrl),
           },
         ]
@@ -188,9 +168,9 @@ export const OrganizerVhsCard: React.FC<OrganizerCardProps> = (recap) => {
       ? [
           {
             number: null,
-            label: "Top series",
+            label: "Most-run series",
             value: series.name,
-            sub: `${thousands(series.count)} editions`,
+            sub: counted(series.count, "edition", "editions"),
             image: fullSize(series.imageUrl),
           },
         ]
@@ -198,9 +178,9 @@ export const OrganizerVhsCard: React.FC<OrganizerCardProps> = (recap) => {
         ? [
             {
               number: null,
-              label: "Top game",
+              label: "Most-run game",
               value: game.videogameName,
-              sub: `${thousands(game.count)} events`,
+              sub: counted(game.count, "event", "events"),
               image: fullSize(game.imageUrl),
             },
           ]

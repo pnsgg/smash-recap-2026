@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Img, useDelayRender } from "remotion";
-import { CardImg } from "./kit";
+import { CardImg, loadImage } from "./kit";
 import { HERO } from "./vhs";
 
 const MAX_SIDE = 1000;
@@ -80,23 +80,25 @@ const usePicture = (src: string) => {
     const done = (next: Picture) => {
       if (!live) return;
       setPicture(next);
-      continueRender(handle);
     };
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      try {
-        done(prepare(img));
-      } catch {
-        done({ kind: "photo", url: src });
-      }
-    };
-    img.onerror = () => done({ kind: "failed" });
-    img.src = src;
+    loadImage(src).then(
+      (img) => {
+        try {
+          done(prepare(img));
+        } catch {
+          done({ kind: "photo", url: src });
+        }
+      },
+      () => done({ kind: "failed" }),
+    );
     return () => {
       live = false;
     };
-  }, [src, handle, continueRender]);
+  }, [src]);
+
+  useEffect(() => {
+    if (picture.kind !== "loading") continueRender(handle);
+  }, [picture.kind, handle, continueRender]);
 
   return picture;
 };
