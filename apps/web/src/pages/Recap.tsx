@@ -169,9 +169,6 @@ function RecapScreen({ kind, game = DEFAULT_GAME, initialName = null, shareUrl, 
               </div>
             )}
           </div>
-          <div className="recap__bezel">
-            <span>{kind === "player" ? `${KIND_LABEL[kind]} · ${game.short}` : KIND_LABEL[kind]}</span>
-          </div>
         </div>
 
         <section className="recap__side" aria-labelledby="recap-title">

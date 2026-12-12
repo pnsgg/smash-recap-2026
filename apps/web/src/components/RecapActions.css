@@ -46,7 +46,7 @@
 }
 
 @media (max-width: 420px) {
-  .actions__posts {
-    grid-template-columns: 1fr;
+  .actions__posts .button {
+    padding-inline: 0.5rem;
   }
 }

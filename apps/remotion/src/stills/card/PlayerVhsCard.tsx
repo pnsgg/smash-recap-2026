@@ -2,7 +2,7 @@ import { Still } from "remotion";
 import { licanePlayerRecap } from "@shared/fixtures/player-recap";
 import { characterPicture } from "../../lib/characters";
 import { Character } from "./hero";
-import { tagOnly, thousands } from "./kit";
+import { counted, fullSize, tagOnly, thousands } from "./kit";
 import type { PlayerCardProps } from "./PlayerStatsCard";
 import { ordinal, VHS, VhsCard, type Highlight } from "./vhs";
 
@@ -12,6 +12,7 @@ export const PlayerVhsCard: React.FC<PlayerCardProps> = (recap) => {
   const finish = recap.bestFinishes[0] ?? null;
   const upset = recap.highestUpset;
   const foe = upset?.opponent?.gamerTag ? tagOnly(upset.opponent.gamerTag) : null;
+  const series = recap.seriesPlayed[0] ?? null;
   const { won, lost } = recap.setRecord;
 
   const highlights: Highlight[] = [
@@ -21,7 +22,13 @@ export const PlayerVhsCard: React.FC<PlayerCardProps> = (recap) => {
             number: ordinal(finish.placement),
             label: "Best run",
             value: finish.tournamentName,
-            sub: `${thousands(finish.entrants)} entrants`,
+            sub: [
+              finish.eventName,
+              finish.ultrankTier ? `Tier ${finish.ultrankTier}` : null,
+              counted(finish.entrants, "entrant", "entrants"),
+            ]
+              .filter(Boolean)
+              .join(" · "),
           },
         ]
       : []),
@@ -31,10 +38,20 @@ export const PlayerVhsCard: React.FC<PlayerCardProps> = (recap) => {
             number: `+${upset.factor}`,
             label: "Biggest upset",
             value: foe ?? upset.tournamentName,
-            sub: foe ? upset.tournamentName : null,
+            sub: foe ? `${upset.tournamentName} · ${upset.eventName}` : upset.eventName,
           },
         ]
-      : []),
+      : series
+        ? [
+            {
+              number: null,
+              label: "Most attended series",
+              value: series.name,
+              sub: counted(series.count, "edition", "editions"),
+              image: fullSize(series.imageUrl),
+            },
+          ]
+        : []),
   ];
   const totals = [
     { value: thousands(recap.totalTournaments), label: "Tournaments" },

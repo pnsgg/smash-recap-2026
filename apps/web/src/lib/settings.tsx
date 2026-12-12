@@ -5,7 +5,7 @@ type Settings = { crt: boolean; sound: boolean };
 type Ctx = Settings & { toggle: (key: keyof Settings) => void };
 
 const KEY = "startrecap:settings";
-const DEFAULTS: Settings = { crt: true, sound: false };
+const DEFAULTS: Settings = { crt: false, sound: false };
 
 const SettingsContext = createContext<Ctx>({ ...DEFAULTS, toggle: () => {} });
 
@@ -21,7 +21,7 @@ function read(): Settings {
  * Runs in <head> before the first paint: marks the page as scripted and applies a saved
  * "CRT effects off" so the tube texture never flashes on for someone who turned it off.
  */
-export const PRE_PAINT_SCRIPT = `document.documentElement.classList.add("js");try{if(JSON.parse(localStorage.getItem("${KEY}")||"{}").crt===false)document.documentElement.classList.add("crt-off")}catch(e){}`;
+export const PRE_PAINT_SCRIPT = `document.documentElement.classList.add("js");try{if(JSON.parse(localStorage.getItem("${KEY}")||"{}").crt!==true)document.documentElement.classList.add("crt-off")}catch(e){}`;
 
 /** Visitor preferences for the CRT layer and the arcade sounds, kept between visits. */
 export function SettingsProvider({ children }: { children: ReactNode }) {
