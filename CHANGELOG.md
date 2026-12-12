@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.14.0](https://github.com/pnsgg/smash-recap-2026/compare/smash-recap-v1.13.0...smash-recap-v1.14.0) (2026-12-12)
+
+
+### Features
+
+* **api:** track stages for Ultimate only ([#156](https://github.com/pnsgg/smash-recap-2026/issues/156)) ([0ba601f](https://github.com/pnsgg/smash-recap-2026/commit/0ba601f60e62ab0e323536658d2ea582e3872a0e))
+* support 2XKO recaps and show top players for every game ([#154](https://github.com/pnsgg/smash-recap-2026/issues/154)) ([162bb16](https://github.com/pnsgg/smash-recap-2026/commit/162bb16b6f09fd2a9fe60dfe3b48006fa1649e99))
+* **web:** show cropped character art in player link previews ([#157](https://github.com/pnsgg/smash-recap-2026/issues/157)) ([2889b2c](https://github.com/pnsgg/smash-recap-2026/commit/2889b2cd1e14dfd0d0701559964d1e5bc95472cc))
+
+
+### Documentation
+
+* show every game's top player and credit the art in the readme ([#158](https://github.com/pnsgg/smash-recap-2026/issues/158)) ([0790eaa](https://github.com/pnsgg/smash-recap-2026/commit/0790eaa799a45e04cf817b924adba73dc62af23b))
+
 ## [1.13.0](https://github.com/pnsgg/smash-recap-2026/compare/smash-recap-v1.12.0...smash-recap-v1.13.0) (2026-12-12)
 
 
