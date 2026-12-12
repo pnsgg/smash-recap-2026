@@ -37,11 +37,52 @@ export function SiteFooter() {
               <a className="link" href="https://www.start.gg" target="_blank" rel="noreferrer">
                 start.gg
               </a>
-              . Player recaps cover Super Smash Bros. Melee, Brawl and Ultimate, both Rivals of Aether, Tekken 8 and Street Fighter 6; organiser
+              . Player recaps cover Super Smash Bros. Melee, Brawl and Ultimate, both Rivals of Aether, Tekken 8, Street Fighter 6 and 2XKO; organiser
               recaps count every game you ran.
             </p>
           </div>
           <div className="credits__group" data-reveal style={{ "--i": 2 } as CSSProperties}>
+            <h3>Character art</h3>
+            <ul>
+              <li>
+                Super Smash Bros. © Nintendo, via{" "}
+                <a className="link" href="https://www.start.gg" target="_blank" rel="noreferrer">
+                  start.gg
+                </a>
+              </li>
+              <li>
+                Rivals of Aether © Aether Studios, via{" "}
+                <a className="link" href="https://rivalsofaether.com" target="_blank" rel="noreferrer">
+                  rivalsofaether.com
+                </a>
+              </li>
+              <li>
+                Rivals of Aether II © Offbrand Games, via{" "}
+                <a className="link" href="https://dragdown.wiki/wiki/RoA2" target="_blank" rel="noreferrer">
+                  Dragdown
+                </a>
+              </li>
+              <li>
+                Tekken 8 © Bandai Namco Entertainment, via{" "}
+                <a className="link" href="https://tekkenwarehouse.com/tekken8/" target="_blank" rel="noreferrer">
+                  Tekken Warehouse
+                </a>
+              </li>
+              <li>
+                Street Fighter 6 © Capcom, via{" "}
+                <a className="link" href="https://www.streetfighter.com/6/character" target="_blank" rel="noreferrer">
+                  streetfighter.com
+                </a>
+              </li>
+              <li>
+                2XKO © Riot Games, via the{" "}
+                <a className="link" href="https://wiki.play2xko.com" target="_blank" rel="noreferrer">
+                  2XKO Wiki
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className="credits__group" data-reveal style={{ "--i": 3 } as CSSProperties}>
             <h3>Video</h3>
             <p>
               Made with{" "}
@@ -51,7 +92,7 @@ export function SiteFooter() {
               .
             </p>
           </div>
-          <div className="credits__group" data-reveal style={{ "--i": 3 } as CSSProperties}>
+          <div className="credits__group" data-reveal style={{ "--i": 4 } as CSSProperties}>
             <h3>Project</h3>
             <ul>
               <li>
