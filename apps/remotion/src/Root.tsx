@@ -7,6 +7,7 @@ import { PlayerStatsCardStill } from "./stills/card/PlayerStatsCard";
 import { OrganizerStatsCardStill } from "./stills/card/OrganizerStatsCard";
 import { PlayerVhsCardStill } from "./stills/card/PlayerVhsCard";
 import { OrganizerVhsCardStill } from "./stills/card/OrganizerVhsCard";
+import { CharacterSheetStill } from "./stills/sheet/CharacterSheet";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -19,6 +20,7 @@ export const RemotionRoot: React.FC = () => {
           <OrganizerVhsCardStill />
           <PlayerStatsCardStill />
           <OrganizerStatsCardStill />
+          <CharacterSheetStill />
         </Folder>
         <OgStills />
       </Folder>

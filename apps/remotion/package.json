@@ -33,6 +33,7 @@
     "critique": "bun scripts/critique.ts",
     "synth-sfx": "bun scripts/synth-sfx.ts",
     "contact-sheet": "bash scripts/contact-sheet.sh",
+    "character-sheets": "bun scripts/character-sheets.ts",
     "phone-test": "bash scripts/phone-test.sh",
     "loop-check": "bash scripts/loop-check.sh"
   },
