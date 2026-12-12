@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AbsoluteFill, Img, staticFile, useDelayRender } from "remotion";
 import { loadFonts } from "../../lib/fonts";
-import { CardImg, shorten } from "./kit";
+import { CardImg, shorten, wrapTwo } from "./kit";
 
 loadFonts();
 
@@ -12,61 +12,81 @@ const INK = "#1b0015";
 const PAPER = "#e5e5e5";
 const LINE = 0.75;
 const DROP = 0.03;
-const BASELINE = 0.72;
-const SQUEEZE = { name: 0.69, prefix: 0.81, label: 0.65, link: 0.72 } as const;
 const NAME = { left: -9, top: 113.91, angle: 12, size: 178, prefix: 56, width: 640 } as const;
 const STATS = { left: 32, top: 906, width: 718, rows: [0, 177], totals: 354 } as const;
+const NOTCH_GAP = 24;
 const ROW = { height: 121, number: 80, gap: 21 } as const;
 
-const jost = (weight: number, size: number) => `${weight} ${size}px Jost`;
+const FACES = {
+  medium: { family: "Futura", weight: 500, style: "normal" },
+  light: { family: "Futura Condensed", weight: 300, style: "normal" },
+  bold: { family: "Futura Condensed", weight: 700, style: "normal" },
+  name: { family: "Futura Condensed", weight: 500, style: "italic" },
+  prefix: { family: "Futura Condensed", weight: 800, style: "italic" },
+} as const;
+
+type Face = keyof typeof FACES;
+
+const font = (face: Face, size: number) => {
+  const { family, weight, style } = FACES[face];
+  return `${style} ${weight} ${size}px "${family}", Jost`;
+};
 
 let measurer: CanvasRenderingContext2D | null = null;
 
-const measure = (text: string, weight: number, size: number) => {
+const measure = (text: string, face: Face, size: number) => {
   measurer ??= document.createElement("canvas").getContext("2d");
   if (!measurer) return text.length * size * 0.5;
-  measurer.font = jost(weight, size);
+  measurer.font = font(face, size);
   return measurer.measureText(text).width;
 };
 
-const useJost = (texts: string[]) => {
+const useFutura = (texts: string[]) => {
   const [ready, setReady] = useState(false);
-  const { delayRender, continueRender } = useDelayRender();
-  const [handle] = useState(() => delayRender("Loading Jost"));
+  const { delayRender, continueRender, cancelRender } = useDelayRender();
+  const [handle] = useState(() => delayRender("Loading Futura"));
   const sample = texts.join("");
 
   useEffect(() => {
-    Promise.all(
-      [300, 400, 500, 700, 800].map((weight) =>
-        document.fonts.load(jost(weight, 16), sample),
-      ),
-    ).finally(() => {
-      setReady(true);
-      continueRender(handle);
-    });
-  }, [sample, handle, continueRender]);
+    let live = true;
+    loadFonts()
+      .then(() =>
+        Promise.all(
+          (Object.keys(FACES) as Face[]).map((face) =>
+            document.fonts.load(font(face, 16), sample),
+          ),
+        ),
+      )
+      .then(
+        () => {
+          if (!live) return;
+          setReady(true);
+          continueRender(handle);
+        },
+        (error: unknown) => cancelRender(error),
+      );
+    return () => {
+      live = false;
+    };
+  }, [sample, handle, continueRender, cancelRender]);
 
   return ready;
 };
 
 const Text: React.FC<{
   text: string;
-  weight: number;
+  face: Face;
   size: number;
-  squeeze?: number;
-  slant?: number;
   tone?: string;
   maxWidth?: number;
 }> = ({
   text,
-  weight,
+  face,
   size,
-  squeeze = 1,
-  slant = 0,
   tone = "#000000",
   maxWidth,
 }) => {
-  const natural = measure(text, weight, size) * squeeze;
+  const natural = measure(text, face, size);
   const fit = maxWidth ? Math.min(1, maxWidth / natural) : 1;
   const px = size * fit;
   return (
@@ -83,14 +103,10 @@ const Text: React.FC<{
           position: "absolute",
           left: 0,
           top: px * DROP,
-          fontFamily: "Jost",
-          fontWeight: weight,
-          fontSize: px,
+          font: font(face, px),
           lineHeight: `${px * LINE}px`,
           color: tone,
           whiteSpace: "nowrap",
-          transform: `skewX(-${slant}deg) scaleX(${squeeze})`,
-          transformOrigin: `0 ${px * BASELINE}px`,
         }}
       >
         {text}
@@ -123,10 +139,8 @@ const Name: React.FC<{ tag: string; prefix: string | null; ink: string }> = ({
       <div style={{ position: "absolute", left: 28, top: 0 }}>
         <Text
           text={prefix}
-          weight={800}
+          face="prefix"
           size={NAME.prefix}
-          squeeze={SQUEEZE.prefix}
-          slant={NAME.angle}
           tone={ink}
           maxWidth={NAME.width - 28}
         />
@@ -135,10 +149,8 @@ const Name: React.FC<{ tag: string; prefix: string | null; ink: string }> = ({
     <div style={{ position: "absolute", left: 0, top: 60 }}>
       <Text
         text={tag}
-        weight={500}
+        face="name"
         size={NAME.size}
-        squeeze={SQUEEZE.name}
-        slant={NAME.angle}
         tone={ink}
         maxWidth={NAME.width}
       />
@@ -154,17 +166,25 @@ export type Highlight = {
   image?: string | null;
 };
 
-const Row: React.FC<Highlight & { top: number; ink: string }> = ({
-  top,
-  ink,
-  number,
-  label,
-  value,
-  sub,
-  image,
-}) => {
-  const lead = image ? ROW.height : number === null ? null : ROW.number;
-  const column = lead === null ? STATS.width : STATS.width - lead - ROW.gap;
+const VALUE_GAP = 14;
+
+const rowLayout = ({ number, value, sub, image }: Highlight, thumb: number) => {
+  const lead = image ? thumb : number === null ? null : ROW.number;
+  const column =
+    (lead === null ? STATS.width : STATS.width - lead - ROW.gap) - NOTCH_GAP;
+  const lines = wrapTwo(value, font("medium", 46), column);
+  const content =
+    35 * LINE +
+    20 +
+    lines.length * 46 * LINE +
+    (lines.length - 1) * VALUE_GAP +
+    (sub ? 20 + 26 * LINE : 0);
+  return { column, lines, height: Math.max(ROW.height, content) };
+};
+
+const Row: React.FC<
+  Highlight & { top: number; height: number; ink: string; thumb: number; column: number; lines: string[] }
+> = ({ top, height, ink, thumb, column, lines, number, label, sub, image }) => {
   return (
     <div
       style={{
@@ -172,22 +192,22 @@ const Row: React.FC<Highlight & { top: number; ink: string }> = ({
         left: 0,
         top,
         width: STATS.width,
-        height: ROW.height,
+        height,
         display: "flex",
         alignItems: "center",
         gap: ROW.gap,
       }}
     >
       {image ? (
-        <div style={{ width: ROW.height, height: ROW.height, flex: "none" }}>
+        <div style={{ width: thumb, height: thumb, flex: "none" }}>
           <CardImg
             src={image}
-            style={{ width: ROW.height, height: ROW.height, objectFit: "cover" }}
+            style={{ width: thumb, height: thumb, objectFit: "cover" }}
           />
         </div>
       ) : number === null ? null : (
         <div style={{ width: ROW.number, flex: "none" }}>
-          <Text text={number} weight={400} size={52} maxWidth={ROW.number} tone={ink} />
+          <Text text={number} face="medium" size={52} maxWidth={ROW.number} tone={ink} />
         </div>
       )}
       <div
@@ -200,19 +220,17 @@ const Row: React.FC<Highlight & { top: number; ink: string }> = ({
       >
         <Text
           text={label.toUpperCase()}
-          weight={300}
+          face="light"
           size={35}
-          squeeze={SQUEEZE.label}
           tone={ink}
         />
-        <Text
-          text={shorten(value, jost(400, 46), column)}
-          weight={400}
-          size={46}
-          tone={ink}
-        />
+        <div style={{ display: "flex", flexDirection: "column", gap: VALUE_GAP }}>
+          {lines.map((line) => (
+            <Text key={line} text={line} face="medium" size={46} tone={ink} />
+          ))}
+        </div>
         {sub ? (
-          <Text text={shorten(sub, jost(400, 26), column)} weight={400} size={26} tone={ink} />
+          <Text text={shorten(sub, font("medium", 26), column)} face="medium" size={26} tone={ink} />
         ) : null}
       </div>
     </div>
@@ -225,9 +243,9 @@ const TotalsRow: React.FC<{ items: { value: string; label: string }[]; ink: stri
 }) => {
   const widths = items.map(
     (item) =>
-      measure(item.value, 400, 52) +
+      measure(item.value, "medium", 52) +
       11 +
-      measure(item.label.toUpperCase(), 300, 35) * SQUEEZE.label,
+      measure(item.label.toUpperCase(), "light", 35),
   );
   const total =
     widths.reduce((sum, w) => sum + w, 0) + 36 * (items.length - 1);
@@ -248,12 +266,11 @@ const TotalsRow: React.FC<{ items: { value: string; label: string }[]; ink: stri
           key={item.label}
           style={{ display: "flex", alignItems: "flex-end", gap: 11 * fit }}
         >
-          <Text text={item.value} weight={400} size={52 * fit} tone={ink} />
+          <Text text={item.value} face="medium" size={52 * fit} tone={ink} />
           <Text
             text={item.label.toUpperCase()}
-            weight={300}
+            face="light"
             size={35 * fit}
-            squeeze={SQUEEZE.label}
             tone={ink}
           />
         </div>
@@ -279,9 +296,8 @@ const Footer: React.FC<{ dark?: boolean }> = ({ dark = false }) => (
     <div style={{ position: "absolute", right: 0, top: 16 }}>
       <Text
         text="STARTRECAP.GG"
-        weight={700}
+        face="bold"
         size={42}
-        squeeze={SQUEEZE.link}
         tone={dark ? PAPER : INK}
       />
     </div>
@@ -292,21 +308,42 @@ const Stats: React.FC<{
   highlights: Highlight[];
   totals: { value: string; label: string }[];
   ink?: string;
-}> = ({ highlights, totals, ink = "#000000" }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: STATS.left,
-      top: STATS.top,
-      width: STATS.width,
-    }}
-  >
-    {highlights.map((h, i) => (
-      <Row key={h.label} top={STATS.rows[i]!} ink={ink} {...h} />
-    ))}
-    <TotalsRow items={totals} ink={ink} />
-  </div>
-);
+}> = ({ highlights, totals, ink = "#000000" }) => {
+  const thumb = highlights.some((r) => r.number !== null) ? ROW.number : ROW.height;
+  const rows = highlights.map((h) => ({ h, ...rowLayout(h, thumb) }));
+  const pitch = STATS.rows[1]! - ROW.height;
+  const end = rows.reduce((sum, r, i) => sum + r.height + (i > 0 ? pitch : 0), 0);
+  const limit = STATS.rows[1]! + ROW.height;
+  let top = -Math.max(0, end - limit);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: STATS.left,
+        top: STATS.top,
+        width: STATS.width,
+      }}
+    >
+      {rows.map(({ h, column, lines, height }) => {
+        const at = top;
+        top += height + pitch;
+        return (
+          <Row
+            key={h.label}
+            top={at}
+            height={height}
+            column={column}
+            lines={lines}
+            ink={ink}
+            thumb={thumb}
+            {...h}
+          />
+        );
+      })}
+      <TotalsRow items={totals} ink={ink} />
+    </div>
+  );
+};
 
 export const HERO = { left: 120, top: 252, size: 628 } as const;
 
@@ -318,7 +355,7 @@ export const VhsCard: React.FC<{
   totals: { value: string; label: string }[];
   dark?: boolean;
 }> = ({ tag, prefix, hero, highlights, totals, dark = false }) => {
-  const ready = useJost([
+  const ready = useFutura([
     tag,
     prefix ?? "",
     ...highlights.flatMap((h) => [h.number ?? "", h.label.toUpperCase(), h.value, h.sub ?? ""]),

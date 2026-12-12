@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { AbsoluteFill, staticFile, useDelayRender } from "remotion";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AbsoluteFill, Img, staticFile, useDelayRender } from "remotion";
 import {
   PixelText,
   pixelWidth,
@@ -36,10 +36,31 @@ export const tagOnly = (name: string) =>
 
 export const thousands = (n: number) => n.toLocaleString("en-US");
 
+export const counted = (n: number, one: string, many: string) =>
+  `${thousands(n)} ${n === 1 ? one : many}`;
+
 /**
  * A picture from start.gg, drawn as is. Holds the render until it has loaded or failed, and draws
  * nothing (or `fallback`) when it fails, so one missing logo never breaks the whole card.
  */
+const ATTEMPTS = 3;
+const RETRY_MS = 400;
+
+export const loadImage = (src: string, attempt = 1): Promise<HTMLImageElement> =>
+  new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(`Could not load ${src}`));
+    img.src = src;
+  }).catch((error: unknown) =>
+    attempt < ATTEMPTS
+      ? new Promise<HTMLImageElement>((resolve) => setTimeout(resolve, RETRY_MS * attempt)).then(() =>
+          loadImage(src, attempt + 1),
+        )
+      : Promise.reject(error),
+  );
+
 export const CardImg: React.FC<{
   src: string | null;
   style?: React.CSSProperties;
@@ -52,36 +73,39 @@ export const CardImg: React.FC<{
   const [handle] = useState(() => (src ? delayRender(`Loading ${src}`) : null));
   const pending = useRef(handle !== null);
 
+  const release = useCallback(() => {
+    if (pending.current && handle !== null) {
+      pending.current = false;
+      continueRender(handle);
+    }
+  }, [handle, continueRender]);
+
   useEffect(() => {
     if (!src || handle === null) return;
-    const release = () => {
-      if (pending.current) {
-        pending.current = false;
-        continueRender(handle);
-      }
-    };
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      setState("ok");
+    let live = true;
+    loadImage(src).then(
+      () => live && setState("ok"),
+      () => live && setState("failed"),
+    );
+    return () => {
+      live = false;
       release();
     };
-    img.onerror = () => {
-      setState("failed");
-      release();
-    };
-    img.src = src;
-    return release;
-  }, [src, handle, continueRender]);
+  }, [src, handle, release]);
+
+  useEffect(() => {
+    if (state === "failed") release();
+  }, [state, release]);
 
   if (state === "failed") return <>{fallback}</>;
   if (state === "loading" || !src) return null;
   return (
-    // eslint-disable-next-line @remotion/warn-native-media-tag
-    <img
+    <Img
       src={src}
       crossOrigin="anonymous"
       alt=""
+      onLoad={release}
+      onError={release}
       style={{ display: "block", ...uncapped, ...style }}
     />
   );
@@ -112,6 +136,26 @@ export const shorten = (text: string, cssFont: string, width: number) => {
     else hi = mid - 1;
   }
   return `${chars.slice(0, lo).join("").trimEnd()}…`;
+};
+
+export const wrapTwo = (text: string, cssFont: string, width: number) => {
+  if (typeof document === "undefined") return [text];
+  measurer ??= document.createElement("canvas").getContext("2d");
+  if (!measurer) return [text];
+  measurer.font = cssFont;
+  if (measurer.measureText(text).width <= width) return [text];
+  const words = text.split(/\s+/);
+  let count = 0;
+  while (
+    count < words.length &&
+    measurer.measureText(words.slice(0, count + 1).join(" ")).width <= width
+  )
+    count++;
+  if (count === 0) return [shorten(text, cssFont, width)];
+  return [
+    words.slice(0, count).join(" "),
+    shorten(words.slice(count).join(" "), cssFont, width),
+  ];
 };
 
 /**
