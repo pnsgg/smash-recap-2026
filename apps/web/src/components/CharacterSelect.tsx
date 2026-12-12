@@ -1,9 +1,9 @@
-import type { PlayerRecapProps } from "@shared";
+import { findGame, type Game, type PlayerRecapProps } from "@shared";
 import { Suspense, use, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Link } from "react-router";
-import { recapPath, type Settled } from "../api";
+import { fetchPlayerRecap, recapPath, settle, type Settled } from "../api";
 import { RECAP_YEAR } from "../config";
-import { FEATURED_PLAYERS, type FeaturedPlayer } from "../data/featured";
+import { FEATURED_RANKINGS, type FeaturedPlayer } from "../data/featured";
 import { useReveal } from "../hooks/useReveal";
 import { play } from "../lib/sound";
 import { displayName, formatNumber, formatPercent, formatSigned, playerSummary } from "../lib/stats";
@@ -11,13 +11,20 @@ import { PixelNumber } from "./PixelNumber";
 import "./CharacterSelect.css";
 
 type Props = {
-  /** Streamed by the home route's loader, one per player of FEATURED_PLAYERS, in the same order. */
+  /** Streamed by the home route's loader, one per player of the first ranking, in the same order. */
   recaps: Promise<Settled<PlayerRecapProps>>[];
 };
 
 /** Top players as a character select screen: portraits, a P1 token that follows you, the pick's numbers beside them. */
 export function CharacterSelect({ recaps }: Props) {
   const sectionRef = useReveal<HTMLElement>();
+  const [rankingIndex, setRankingIndex] = useState(0);
+  const [loaded, setLoaded] = useState<Record<string, Promise<Settled<PlayerRecapProps>>[]>>(() => ({
+    [FEATURED_RANKINGS[0]!.gameId]: recaps,
+  }));
+  const ranking = FEATURED_RANKINGS[rankingIndex]!;
+  const game = findGame(ranking.gameId)!;
+  const players = ranking.players;
   const [index, setIndex] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -33,7 +40,22 @@ export function CharacterSelect({ recaps }: Props) {
     place();
     window.addEventListener("resize", place);
     return () => window.removeEventListener("resize", place);
-  }, [pointed]);
+  }, [pointed, rankingIndex]);
+
+  const chooseGame = (i: number) => {
+    if (i === rankingIndex) return;
+    play("select");
+    const next = FEATURED_RANKINGS[i]!;
+    const nextGame = findGame(next.gameId)!;
+    setLoaded((current) =>
+      current[next.gameId]
+        ? current
+        : { ...current, [next.gameId]: next.players.map((p) => settle(fetchPlayerRecap(p.discriminator, nextGame))) },
+    );
+    setRankingIndex(i);
+    setIndex(0);
+    setHover(null);
+  };
 
   const pick = (i: number) => {
     if (i !== index) play("select");
@@ -48,7 +70,7 @@ export function CharacterSelect({ recaps }: Props) {
   };
 
   const onKey = (event: KeyboardEvent<HTMLButtonElement>) => {
-    const last = FEATURED_PLAYERS.length - 1;
+    const last = players.length - 1;
     const grid = gridRef.current;
     const cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : 3;
     const moves: Record<string, number> = {
@@ -66,7 +88,8 @@ export function CharacterSelect({ recaps }: Props) {
     document.getElementById(`player-tab-${next}`)?.focus();
   };
 
-  const player = FEATURED_PLAYERS[index]!;
+  const player = players[index]!;
+  const recap = loaded[ranking.gameId]?.[index];
 
   return (
     <section className="select" id="top-players" ref={sectionRef} aria-labelledby="select-title">
@@ -74,6 +97,27 @@ export function CharacterSelect({ recaps }: Props) {
         <h2 id="select-title" data-reveal>
           Top players’ recaps
         </h2>
+        <div className="select__games" data-reveal style={{ "--i": 1 } as CSSProperties}>
+          <div className="select__chips" role="group" aria-label="Game">
+            {FEATURED_RANKINGS.map((r, i) => (
+              <button
+                key={r.gameId}
+                type="button"
+                className="select__chip"
+                aria-pressed={i === rankingIndex}
+                onClick={() => chooseGame(i)}
+              >
+                {findGame(r.gameId)!.short}
+              </button>
+            ))}
+          </div>
+          <p className="select__source">
+            Ranked by{" "}
+            <a className="link" href={ranking.sourceUrl} target="_blank" rel="noreferrer">
+              {ranking.source}
+            </a>
+          </p>
+        </div>
       </div>
 
       <div className="select__body">
@@ -86,7 +130,7 @@ export function CharacterSelect({ recaps }: Props) {
           style={{ "--i": 2 } as CSSProperties}
           onPointerLeave={() => setHover(null)}
         >
-          {FEATURED_PLAYERS.map((p, i) => (
+          {players.map((p, i) => (
             <button
               key={p.discriminator}
               id={`player-tab-${i}`}
@@ -120,7 +164,7 @@ export function CharacterSelect({ recaps }: Props) {
           )}
         </div>
 
-        <PlayerStage player={player} index={index} recap={recaps[index]!} />
+        {recap ? <PlayerStage player={player} game={game} index={index} recap={recap} /> : null}
       </div>
     </section>
   );
@@ -153,10 +197,12 @@ function Portrait({ player, className }: { player: FeaturedPlayer; className: st
 
 function PlayerStage({
   player,
+  game,
   index,
   recap,
 }: {
   player: FeaturedPlayer;
+  game: Game;
   index: number;
   recap: Promise<Settled<PlayerRecapProps>>;
 }) {
@@ -164,13 +210,13 @@ function PlayerStage({
 
   return (
     <div id="player-panel" role="tabpanel" aria-labelledby={`player-tab-${index}`} className="select__stage">
-      <div className="select__info" key={`info-${player.discriminator}`}>
+      <div className="select__info" key={`info-${game.id}-${player.discriminator}`}>
         <h3 className="select__name">{name}</h3>
         <Suspense fallback={<PlayerNumbers numbers={null} />}>
           <ResolvedNumbers recap={recap} />
         </Suspense>
         <div className="select__actions">
-          <Link className="button" to={recapPath("player", player.discriminator)} onClick={() => play("coin")}>
+          <Link className="button" to={recapPath("player", player.discriminator, game)} onClick={() => play("coin")}>
             Watch {player.gamerTag}’s recap
           </Link>
           <a
