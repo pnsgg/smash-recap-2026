@@ -28,6 +28,7 @@
       "version": "1.0.0",
       "dependencies": {
         "@remotion/cli": "4.0.529",
+        "@remotion/fonts": "4.0.529",
         "@remotion/tailwind-v4": "4.0.529",
         "react": "19.2.7",
         "react-dom": "19.2.7",
@@ -288,6 +289,8 @@
     "@remotion/compositor-win32-x64-msvc": ["@remotion/compositor-win32-x64-msvc@4.0.529", "", { "os": "win32", "cpu": "x64" }, "sha512-kyg7sG3bRdsKlcwDQ1yNMwDkAKpwlTtTrwbVWKcmii8LvHdMEDGPuteuQn6ULxwIAFqyzNkNAxhKrIjj9r8hZg=="],
 
     "@remotion/eslint-config-flat": ["@remotion/eslint-config-flat@4.0.529", "", { "dependencies": { "typescript-eslint": "8.21.0" }, "peerDependencies": { "eslint": ">=9" } }, "sha512-8//UDiPJLAxcCYBj35oDXeu8yrWRwo5vIDZQ+FaB+MSLecOor1N29q7dXSPJUXLIZ/daR+sj6VUpFxs1TTEpHw=="],
+
+    "@remotion/fonts": ["@remotion/fonts@4.0.529", "", { "dependencies": { "remotion": "4.0.529" } }, "sha512-Kd93oNWS3C2evRMq6fdCviQD/7l+8Z0Ezvj1Pe24lIv+8qhl8NEs0U45FKPiMDnz8e8hFWfbD1X7FgkZu+AKNQ=="],
 
     "@remotion/licensing": ["@remotion/licensing@4.0.529", "", {}, "sha512-+hVV68ouCdjeNGKQOdDueH1OZej5biXGXLr9ADdiJr7MEl5l9mWPHa2Z9z45TwBHihMe5wKOQ5fmXHc+TBOjBg=="],
 
